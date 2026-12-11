@@ -1,0 +1,62 @@
+#Platform1 {
+    position: absolute;
+    left: 27%;
+    top: 74%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 75px;
+    background-color: var(--platform-color);
+
+    border: 8px solid var(--B_platform-color);
+    border-radius: 24px;
+
+    background-color: lch(0% 0 0);
+    opacity: 0.8;
+    background-image: conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, hsl(271, 92%, 21%) 0.5deg, hsl(281, 87%, 18%) 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 60deg at 56.25% calc(425% / 6), transparent 0deg, transparent 0.5deg, hsl(271, 92%, 21%) 0.5deg, hsl(281, 87%, 18%) 119.5deg, transparent 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, hsl(271, 92%, 21%) 0.5deg, hsl(281, 87%, 18%) 119.5deg, transparent 120deg), conic-gradient(from 180deg at 43.75% calc(425% / 6), transparent 0deg, transparent 0.5deg, hsl(271, 92%, 21%) 0.5deg, hsl(281, 87%, 18%) 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, hsl(271, 92%, 21%) 0.5deg, hsl(281, 87%, 18%) 119.5deg, transparent 120deg), conic-gradient(from -60deg at 50% calc(175% / 12), transparent 0deg, transparent 0.5deg, hsl(271, 92%, 21%) 0.5deg, hsl(281, 87%, 18%) 119.5deg, transparent 119.5deg, transparent 120deg);
+    background-position: 0 0, 10px 17px, 0 0, 10px 17px, 10px 0, 0 17px;
+    background-size: 20px 34px;
+}
+
+    #Platform2 {
+      
+    }
+
+        #Platform3 {
+         
+        }
+
+            #Platform4 {
+               
+            }
+
+                #Platform5 {
+                   
+                }
+
+                    #Platform6 {
+                      
+                    }
+
+                        #Platform7 {
+                           
+                        }
+
+                            #Platform8 {
+                              
+                            }
+
+                                #Platform9 {
+                                  
+                                }
+
+                                    #Platform10 {
+                                      
+                                    }
+
+                                        #Platform11 {
+                                          
+                                        }
+
+                                            #Platform12 {
+                                               
+                                            }

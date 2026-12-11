@@ -1,0 +1,38 @@
+/* Main World */
+.World {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--background-color);
+}
+
+/* Main Ground */
+.Ground {
+    position: absolute;
+    width: 100%;
+    height: 10%;
+    bottom: 0;
+    background-color: var(--ground-color);
+}
+
+:root {
+    /* Set the background color */
+    background-color: hwb(182 69% 2%);
+
+
+    /* Variable Colores */
+    --platform-color: hwb(91 16% 18%);
+    --B_platform-color: lch(0.55% 0 296.81);
+    --background-color: hwb(182 69% 2%);
+    --ground-color: hwb(100 20% 50%);
+    
+}
+
+
+
+
+
+
+
+
+
