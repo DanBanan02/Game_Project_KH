@@ -1,0 +1,11 @@
+@GameTimeAPI_HostAddress = http://localhost:5089
+
+GET {{GameTimeAPI_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{GameTimeAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
