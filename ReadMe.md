@@ -1,0 +1,1 @@
+1. To launch the game, write this in console: "npm start"
