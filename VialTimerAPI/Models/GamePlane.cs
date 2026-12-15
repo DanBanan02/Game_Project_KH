@@ -1,4 +1,4 @@
-namespace VialTimerAPI.models;
+namespace VialTimerAPI.Models;
 
 public enum GamePlane{
 
