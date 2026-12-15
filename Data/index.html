@@ -1,75 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Platformer</title>
-    <script src="../Data/script.js"></script>
 
-    <!-- Character - Style -->
+    <title>Platformer</title>
+
+    <!-- Character Style -->
     <link rel="stylesheet" href="../Display/Style/Character/Character.css">
 
-    <!-- ViewPort - Style-->
+    <!-- Viewport Style -->
     <link rel="stylesheet" href="../Display/Style/Viewport/Viewport.css">
 
-    <!-- World - Style -->
+    <!-- World Style -->
     <link rel="stylesheet" href="../Display/Style/World/World.css">
 
-    <!-- Platforms - Style -->
+    <!-- Platform Style -->
     <link rel="stylesheet" href="../Display/Style/Platforms/Platforms.css">
 
-    <!-- Vial_meter - Style -->
+    <!-- Vial Meter Style -->
     <link rel="stylesheet" href="../Display/Style/Vial_meter/Vial_meter.css">
+
 </head>
-    <body>
-        <div class="Viewport">
 
-            <!-- Vial_Meter - Sprites -->
-            <div class="Vial_meter">
-                <div id="Blood_liquid" src="../Assets/Meter_sprites/blood_liquid.png"></div>
-                <div id="Void_liquid" src="../Assets/Meter_sprites/Void_liquid.png"></div>
-                <div id="Vial_meter" src="../Assets/Meter_sprites/Vial_meter.png"></div>
-                <div id="Wax_meter" src="../Assets/Meter_sprites/wax_meter.png"></div>
-            </div>
+<body>
 
-            <div class="World">
+    <!-- Game Viewport -->
+    <div class="Viewport">
 
-                
-                <!-- CHARACTER -->
-                    <div class="Emo_Character">
-                        <img class="EmoIdle" src="../Assets/Character_Sprites/Emo_idle.gif" alt="Emo Idle">
-                    </div>
-                
-                    <!-- GROUND - TYPE -->
-                        <div class="Ground">
-                            <div class="GroundGrass"></div>
-                                <div    class="GroundDirt"></div>
-                                    <div    class="GroundGravel"></div>
-                                        <div    class="GroundStone"></div>
-                                            <div    class="GroundSand"></div>
-                                                <div    class="GroundWater"></div>
-                    </div>
-                    
-                        <!-- PLATFORMS -->
-                            <div class="Platforms">
-                                <div id="Platform1"></div>
-                                    <div id="Platform2"></div>
-                                        <div id="Platform3"></div>
-                                            <div id="Platform4"></div>
-                                                <div id="Platform5"></div>
-                                                    <div id="Platform6"></div>
-                                                        <div id="Platform7"></div>
-                                                            <div id="Platform8"></div>                            
-                                                                <div id="Platform9"></div>
-                                                                    <div id="Platform10"></div>
-                                                                        <div id="Platform11"></div>                           
-                                                                            <div id="Platform12"></div>
-                                    
-                        </div>
-            </div>
+        <!-- Vial Meter Interface -->
+        <div class="Vial_meter">
 
+            <div id="Blood_liquid"></div>
+            <div id="Void_liquid"></div>
+            <div id="Vial_meter"></div>
+            <div id="Wax_meter"></div>
 
         </div>
-        
-    </body>
+
+        <!-- Game World -->
+        <div class="World">
+
+            <!-- Character -->
+            <div class="Emo_Character"
+                 data-hitbox-top="5"
+                 data-hitbox-bottom="0"
+                 data-hitbox-left="10"
+                 data-hitbox-right="10">
+
+                <img class="EmoIdle"
+                     src="../Assets/Character_Sprites/Emo_idle.gif"
+                     alt="Emo Idle">
+
+            <!-- Ground Layers -->
+            <div class="Ground">
+
+                <!-- Ground Collision Surface -->
+                <div class="GroundGrass Collider"></div>
+
+                <!-- Terrain Layers -->
+                <div class="GroundDirt"></div>
+                <div class="GroundGravel"></div>
+                <div class="GroundStone"></div>
+                <div class="GroundSand"></div>
+                <div class="GroundWater"></div>
+
+            </div>
+
+            <!-- Platforms -->
+            <div class="Platforms">
+
+                <!-- Solid Platforms -->
+                <div id="Platform1"
+                     class="Collider"
+                     data-hitbox-top="0"
+                     data-hitbox-bottom="0"
+                     data-hitbox-left="0"
+                     data-hitbox-right="0">
+                </div>
+
+                <div id="Platform2" class="Collider"></div>
+                <div id="Platform3" class="Collider"></div>
+                <div id="Platform4" class="Collider"></div>
+
+                <!-- One-Way Platforms -->
+                <div id="Platform5" class="OneWay"></div>
+                <div id="Platform6" class="OneWay"></div>
+                <div id="Platform7" class="OneWay"></div>
+                <div id="Platform8" class="OneWay"></div>
+
+                <!-- Solid Platforms -->
+                <div id="Platform9" class="Collider"></div>
+                <div id="Platform10" class="Collider"></div>
+                <div id="Platform11" class="Collider"></div>
+                <div id="Platform12" class="Collider"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Game Scripts -->
+
+    <!-- Character Properties -->
+    <script src="../Controller/Character.js" defer></script>
+
+    <!-- Keyboard Input -->
+    <script src="../Controller/Keyboard.js" defer></script>
+
+    <!-- Character Movement -->
+    <script src="../Controller/Movment.js" defer></script>
+
+    <!-- Collision Detection -->
+    <script src="../Controller/Collision.js" defer></script>
+
+    <!-- Character Physics -->
+    <script src="../Controller/Physics.js" defer></script>
+
+    <!-- Camera Movement -->
+    <script src="../Controller/Camera.js" defer></script>
+
+    <!-- Main Game Loop -->
+    <script src="../Data/script.js" defer></script>
+
+</body>
+
 </html>

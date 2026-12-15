@@ -10,4 +10,19 @@
     width: 100px;
     height: 200px;
     
+    
 }
+
+.Emo_Character {
+    position: absolute;
+}
+
+.EmoIdle {
+    display: block;
+}
+
+#block {
+    width: 75px;
+    height: 300px;
+}
+

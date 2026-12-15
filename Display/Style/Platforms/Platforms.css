@@ -1,10 +1,29 @@
+/* Platform Container */
+.Platforms
+{
+    position: absolute;
+    inset: 0;
+}
+
+/* Individual Platforms */
+.Platforms > div
+{
+    position: absolute;
+}
+
+
 #Platform1 {
     position: absolute;
-    left: 27%;
-    top: 74%;
+
+    /* Platform Position */
+    left: 300px;
+    top: 400px;
+    
     transform: translate(-50%, -50%);
-    width: 500px;
-    height: 75px;
+
+    /* Platform Dimensions */
+    width: 250px;
+    height: 40px;
     background-color: var(--platform-color);
 
     border: 8px solid var(--B_platform-color);

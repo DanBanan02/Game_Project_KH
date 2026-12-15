@@ -1,20 +1,3 @@
-/* Main World */
-.World {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: var(--background-color);
-}
-
-/* Main Ground */
-.Ground {
-    position: absolute;
-    width: 100%;
-    height: 10%;
-    bottom: 0;
-    background-color: var(--ground-color);
-}
-
 :root {
     /* Set the background color */
     background-color: hwb(182 69% 2%);
@@ -27,6 +10,55 @@
     --ground-color: hwb(100 20% 50%);
     
 }
+
+/* Game World */
+.World
+{
+    position: relative;
+
+    /* Camera Rendering */
+    transform-origin: top left;
+    will-change: transform;
+}
+
+/* Main Ground */
+.Ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--ground-color);
+}
+
+/* Scrolling Game World */
+#world
+{
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* Camera Rendering */
+    transform-origin: top left;
+    will-change: transform;
+}
+
+
+/* Visible Ground */
+#ground
+{
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    background-color: #454047;
+    border-top: 3px solid #777;
+
+    box-sizing: border-box;
+}
+
+
 
 
 

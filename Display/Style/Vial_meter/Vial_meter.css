@@ -1,0 +1,30 @@
+/* Blood Liquid Sprite */
+#Blood_liquid
+{
+    background-image: url("../../../../Assets/Meter_sprites/blood_liquid.png");
+}
+
+/* Void Liquid Sprite */
+#Void_liquid
+{
+    background-image: url("../../../../Assets/Meter_sprites/Void_liquid.png");
+}
+
+/* Vial Meter Sprite */
+#Vial_meter
+{
+    background-image: url("../../../../Assets/Meter_sprites/Vial_meter.png");
+}
+
+/* Wax Meter Sprite */
+#Wax_meter
+{
+    background-image: url("../../../../Assets/Meter_sprites/wax_meter.png");
+}
+
+/* Stationary Game Interface */
+.Vial_meter
+{
+    position: absolute;
+    z-index: 100;
+}
