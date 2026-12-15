@@ -1,3 +1,45 @@
+using System.Diagnostics;
+using System.Security.Cryptography.X509Certificates;
+using VialTimerAPI.Models;
+
+namespace VialTimerAPI.Services;
+public class VialTimeEngine
+{
+    public void start(GameSession session)
+    {
+        session.LastTimestamp = Stopwatch.GetTimestamp();
+    
+    }
+    public void Update(GameSession session)
+    {
+        if(session.Status != GameStatus.Running)
+        return;
+
+        if (session.Status != GameStatus.Running)
+        return;
+
+        long currentTimestamp = Stopwatch.GetTimestamp();
+
+        double elapsedSeconds = (currentTimestamp - session.LastTimestamp)/(double)Stopwatch.Frequency;
+
+        session.LastTimestamp = currentTimestamp;
+
+        double adjustedSeconds = elapsedSeconds * session.TimeMultiplier;
+
+        session.RealWorldTimeRemaining -= TimeSpan.FromSeconds(adjustedSeconds);
+
+        if(session.RealWorldTimeRemaining <= TimeSpan.Zero)
+        {
+            session.RealWorldTimeRemaining = TimeSpan.Zero;
+            session.Status = GameStatus.GameOver;
+        }
+    }
+
+    public void ResetTimeStamp(GameSession session)
+    {
+        session.LastTimestamp = Stopwatch.GetTimestamp();
+    }
+}
 
 
 
