@@ -7,10 +7,9 @@ public class VialTimeEngine
 {
     public void start(GameSession session)
     {
-        session.LastTimestamp = Stopwatch.GetTimestamp();
-    
+        session.LastTimestamp = Stopwatch.GetTimestamp(); //Lagrer tidspunktet når spilløkten starter. dette blir referansepunkt for neste tidsberegning
     }
-    public void Update(GameSession session)
+    public void Update(GameSession session) 
     {
         if(session.Status != GameStatus.Running)
         return;
@@ -18,7 +17,7 @@ public class VialTimeEngine
         if (session.Status != GameStatus.Running)
         return;
 
-        long currentTimestamp = Stopwatch.GetTimestamp();
+        long currentTimestamp = Stopwatch.GetTimestamp();//Stopwatch.Time() gir oss et tall, ikke sekunder. Stopwatch.Frequency forteller hvor mange tidsenheter som tilsvarer ett sekund.
 
         double elapsedSeconds = (currentTimestamp - session.LastTimestamp)/(double)Stopwatch.Frequency;
 
@@ -26,12 +25,13 @@ public class VialTimeEngine
 
         double adjustedSeconds = elapsedSeconds * session.TimeMultiplier;
 
-        session.RealWorldTimeRemaining -= TimeSpan.FromSeconds(adjustedSeconds);
+        session.RealWorldTimeRemaining -= TimeSpan.FromSeconds(adjustedSeconds); //her trekker vi fra den beregnede tiden fra HP tiden
 
         if(session.RealWorldTimeRemaining <= TimeSpan.Zero)
         {
+            //
             session.RealWorldTimeRemaining = TimeSpan.Zero;
-            session.Status = GameStatus.GameOver;
+            session.Status = GameStatus.GameOver; 
         }
     }
 
