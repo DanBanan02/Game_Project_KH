@@ -1,70 +1,53 @@
-:root {
-    /* Set the background color */
-    background-color: hwb(182 69% 2%);
-
-
-    /* Variable Colores */
-    --platform-color: hwb(91 16% 18%);
-    --B_platform-color: lch(0.55% 0 296.81);
-    --background-color: hwb(182 69% 2%);
-    --ground-color: hwb(100 20% 50%);
-    
-}
-
 /* Game World */
 .World
 {
     position: relative;
 
-    /* Camera Rendering */
+    width: 3000px;
+    height: 1240px;
+
     transform-origin: top left;
     will-change: transform;
 }
 
-/* Main Ground */
-.Ground {
+/* Ground Container */
+.Ground
+{
     position: absolute;
+
     bottom: 0;
     left: 0;
+
     width: 100%;
+    height: 80px;
+
     background-color: var(--ground-color);
 }
 
-/* Scrolling Game World */
-#world
+/* Ground Collision Surface */
+.GroundGrass
 {
     position: absolute;
+
     top: 0;
     left: 0;
 
-    /* Camera Rendering */
-    transform-origin: top left;
-    will-change: transform;
+    width: 100%;
+    height: 20px;
+
+    background-color: #659744;
 }
 
-
-/* Visible Ground */
-#ground
+/* Ground Dirt Layer */
+.GroundDirt
 {
     position: absolute;
+
+    top: 20px;
     left: 0;
 
     width: 100%;
-    height: 100vh;
+    height: 60px;
 
-    background-color: #454047;
-    border-top: 3px solid #777;
-
-    box-sizing: border-box;
+    background-color: #654532;
 }
-
-
-
-
-
-
-
-
-
-
-

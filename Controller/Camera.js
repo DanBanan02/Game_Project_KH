@@ -1,202 +1,55 @@
-// ==========================================
-// CAMERA: WORLD + CHARACTER FOLLOW
-// ==========================================
+/* Camera References */
+const Viewport = document.querySelector(".Viewport");
+const World = document.querySelector(".World");
+const Character_Sprite = document.querySelector(".EmoIdle");
 
-/* World Reference */
-const world = document.getElementById('world');
+/* Camera Position */
+let Camera_X = 0;
+let Camera_Y = 0;
 
+/* Camera Settings */
+let Camera_Smoothness = 8;
 
-// ==========================================
-// WORLD SETTINGS
-// ==========================================
-
-/* World Dimensions */
-const worldWidth = Math.max(3000, window.innerWidth);
-const worldHeight = Math.max(1240, window.innerHeight);
-
-/* Apply World Dimensions */
-world.style.width = `${worldWidth}px`;
-world.style.height = `${worldHeight}px`;
+/* Character Focus Point */
+let Camera_Focus_X = 0.5;
+let Camera_Focus_Y = 0.30;
 
 
-// ==========================================
-// GROUND CREATION
-// ==========================================
-
-/* Create Ground Element */
-const ground = document.createElement('div');
-
-ground.id = 'ground';
-ground.style.top = `${worldHeight}px`;
-
-/* Insert Ground Into World */
-world.prepend(ground);
-
-
-// ==========================================
-// CAMERA SETTINGS
-// ==========================================
-
-/* Current Camera Position */
-let cameraX = 0;
-let cameraY = 0;
-
-/* Camera Offsets */
-let cameraOffsetX = 0;
-let cameraOffsetY = 0;
-
-/* Camera Delay (Milliseconds) */
-let cameraDelay = 125;
-
-/* Camera Smoothing */
-let cameraSpeed = 0.1;
-
-/* Previous Character Positions */
-const cameraHistory = [];
-
-
-// ==========================================
-// CHARACTER FOCUS POINTS
-// ==========================================
-
-/* Animation Focus Positions */
-const headPositions = {
-
-    idle:       { x: 0.48, y: 0.29 },
-    walk:       { x: 0.53, y: 0.24 },
-    run:        { x: 0.66, y: 0.29 },
-    jump:       { x: 0.54, y: 0.30 },
-    crouchWalk: { x: 0.61, y: 0.39 }
-
-};
-
-/* Crouch Animation Focus Heights */
-const crouchHeadY = [
-    0.25,
-    0.29,
-    0.35,
-    0.44,
-    0.48,
-    0.53,
-    0.56,
-    0.57
-];
-
-
-// ==========================================
-// CAMERA UPDATE
-// ==========================================
-
-function updateCamera(playerX, playerY, playerBlock, playerSprite)
+/* Update Camera Position */
+function Update_Camera(Delta_Time, Snap = false)
 {
-    /* Current Time */
-    const now = performance.now();
+    /* Get Element Boundaries */
+    const Viewport_Box = Viewport.getBoundingClientRect();
+    const Sprite_Box = Character_Sprite.getBoundingClientRect();
 
+    /* Calculate Viewport Center */
+    const Center_X = Viewport_Box.left
+        + Viewport_Box.width / 2;
 
-    /* Select Animation Focus Point */
-    let head = headPositions[currentAnimation]
-        || headPositions.idle;
+    const Center_Y = Viewport_Box.top
+        + Viewport_Box.height / 2;
 
+    /* Calculate Character Focus Point */
+    const Focus_X = Sprite_Box.left
+        + Sprite_Box.width * Camera_Focus_X;
 
-    /* Update Crouch Focus Point */
-    if (currentAnimation === 'crouchFrames')
-    {
-        const frame = Math.max(
-            0,
-            Math.min(7, crouchFrameIndex)
-        );
+    const Focus_Y = Sprite_Box.top
+        + Sprite_Box.height * Camera_Focus_Y;
 
-        head = {
-            x: 0.53,
-            y: crouchHeadY[frame]
-        };
-    }
+    /* Calculate Target Camera Position */
+    const Target_X = Camera_X + Center_X - Focus_X;
+    const Target_Y = Camera_Y + Center_Y - Focus_Y;
 
+    /* Calculate Camera Smoothing */
+    const Smoothness = Snap
+        ? 1
+        : 1 - Math.exp(-Camera_Smoothness * Delta_Time);
 
-    /* Check Character Direction */
-    const facingLeft = playerSprite.style.transform
-        .includes('scaleX(-1)');
+    /* Update Camera Coordinates */
+    Camera_X += (Target_X - Camera_X) * Smoothness;
+    Camera_Y += (Target_Y - Camera_Y) * Smoothness;
 
-
-    /* Adjust Horizontal Focus */
-    const ratioX = facingLeft
-        ? 1 - head.x
-        : head.x;
-
-
-    /* Character Sprite Dimensions */
-    const spriteWidth = playerSprite.offsetWidth;
-    const spriteHeight = playerSprite.offsetHeight;
-
-
-    /* Calculate Horizontal World Focus */
-    const focusX =
-        playerX +
-        playerBlock.clientWidth / 2 +
-        spriteWidth * (ratioX - 0.5);
-
-
-    /* Calculate Vertical World Focus */
-    const focusY =
-        playerY +
-        playerSprite.offsetTop +
-        spriteHeight * head.y;
-
-
-    /* Initialize Camera Position */
-    if (cameraHistory.length === 0)
-    {
-        cameraX = focusX - window.innerWidth / 2;
-        cameraY = focusY - window.innerHeight / 2;
-    }
-
-
-    /* Store Character Position */
-    cameraHistory.push({
-        x: focusX,
-        y: focusY,
-        time: now
-    });
-
-
-    /* Remove Expired Camera Positions */
-    while (
-        cameraHistory.length > 1 &&
-        cameraHistory[1].time <= now - cameraDelay
-    )
-    {
-        cameraHistory.shift();
-    }
-
-
-    /* Select Delayed Position */
-    const target = cameraHistory[0];
-
-
-    /* Calculate Camera Target */
-    const targetX =
-        target.x - window.innerWidth / 2;
-
-    const targetY =
-        target.y - window.innerHeight / 2;
-
-
-    /* Smooth Horizontal Camera Movement */
-    cameraX +=
-        (targetX - cameraX) * cameraSpeed;
-
-
-    /* Smooth Vertical Camera Movement */
-    cameraY +=
-        (targetY - cameraY) * cameraSpeed;
-
-
-    /* Apply Camera Offsets */
-    const finalCameraX = cameraX + cameraOffsetX;
-    const finalCameraY = cameraY + cameraOffsetY;
-
-
-    /* Render World Position */
-    world.style.transform =
-        `translate3d(${-finalCameraX}px, ${-finalCameraY}px, 0)`;
+    /* Apply Camera Position */
+    World.style.transform =
+        `translate(${Camera_X}px, ${Camera_Y}px)`;
 }

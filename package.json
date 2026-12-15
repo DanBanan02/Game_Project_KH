@@ -8,7 +8,7 @@
   "main": "index.js",
   "devDependencies": {},
   "scripts": {
-    "start": "vite",
+    "start": "vite --open /Data/index.html",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

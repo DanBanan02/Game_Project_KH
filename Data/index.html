@@ -33,12 +33,20 @@
         <!-- Vial Meter Interface -->
         <div class="Vial_meter">
 
+            <!-- Blood Liquid -->
             <div id="Blood_liquid"></div>
+
+            <!-- Void Liquid -->
             <div id="Void_liquid"></div>
+
+            <!-- Vial Container -->
             <div id="Vial_meter"></div>
+
+            <!-- Wax Meter -->
             <div id="Wax_meter"></div>
 
         </div>
+
 
         <!-- Game World -->
         <div class="World">
@@ -50,15 +58,24 @@
                  data-hitbox-left="10"
                  data-hitbox-right="10">
 
+                <!-- Character Sprite -->
                 <img class="EmoIdle"
                      src="../Assets/Character_Sprites/Emo_idle.gif"
                      alt="Emo Idle">
+
+            </div>
+
 
             <!-- Ground Layers -->
             <div class="Ground">
 
                 <!-- Ground Collision Surface -->
-                <div class="GroundGrass Collider"></div>
+                <div class="GroundGrass Collider"
+                     data-hitbox-top="0"
+                     data-hitbox-bottom="0"
+                     data-hitbox-left="0"
+                     data-hitbox-right="0">
+                </div>
 
                 <!-- Terrain Layers -->
                 <div class="GroundDirt"></div>
@@ -68,6 +85,7 @@
                 <div class="GroundWater"></div>
 
             </div>
+
 
             <!-- Platforms -->
             <div class="Platforms">
@@ -85,11 +103,13 @@
                 <div id="Platform3" class="Collider"></div>
                 <div id="Platform4" class="Collider"></div>
 
+
                 <!-- One-Way Platforms -->
                 <div id="Platform5" class="OneWay"></div>
                 <div id="Platform6" class="OneWay"></div>
                 <div id="Platform7" class="OneWay"></div>
                 <div id="Platform8" class="OneWay"></div>
+
 
                 <!-- Solid Platforms -->
                 <div id="Platform9" class="Collider"></div>
@@ -103,8 +123,8 @@
 
     </div>
 
-
-    <!-- Game Scripts -->
+    
+    <!-- GAME SCRIPTS -->
 
     <!-- Character Properties -->
     <script src="../Controller/Character.js" defer></script>
@@ -125,7 +145,7 @@
     <script src="../Controller/Camera.js" defer></script>
 
     <!-- Main Game Loop -->
-    <script src="../Data/script.js" defer></script>
+    <script src="./script.js" defer></script>
 
 </body>
 
