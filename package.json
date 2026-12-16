@@ -1,12 +1,11 @@
 {
   "dependencies": {
-    "vite": "^8.4.3"
+    "vite": "^8.4.4"
   },
   "name": "game_project_kh",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "devDependencies": {},
   "scripts": {
     "start": "vite --open /Data/index.html",
     "dev": "vite",
@@ -26,4 +25,3 @@
   },
   "homepage": "https://github.com/DanBanan02/Game_Project_KH#readme"
 }
-
