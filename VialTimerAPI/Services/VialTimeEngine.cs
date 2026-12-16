@@ -5,7 +5,7 @@ using VialTimerAPI.Models;
 namespace VialTimerAPI.Services;
 public class VialTimeEngine
 {
-    public void start(GameSession session)
+    public void Start(GameSession session)
     {
         session.LastTimestamp = Stopwatch.GetTimestamp(); //Lagrer tidspunktet når spilløkten starter. dette blir referansepunkt for neste tidsberegning
     }
