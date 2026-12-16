@@ -485,3 +485,12 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# NPM dependencies
+node_modules/
+
+# Vite cache
+.vite/
+
+# Production build
+dist/
