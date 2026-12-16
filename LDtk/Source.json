@@ -1,0 +1,1839 @@
+{
+  "levelIid": "339f90f5-6a40-57a0-902a-ca8be2d9d715",
+  "identifier": "The_Last_Beacon",
+  "source": {
+    "Name": "The Last Beacon",
+    "Version": 1,
+    "World": {
+      "Width": 12000,
+      "Height": 3000,
+      "Grid_Size": 32,
+      "Background": "#BBD6DF"
+    },
+    "Player_Spawn": {
+      "X": 624,
+      "Y": 2752
+    },
+    "Enemies": [],
+    "Items": [],
+    "Decorations": [],
+    "Triggers": []
+  },
+  "objects": {
+    "40a5f23f-e7c2-54d5-984c-b96c156e297d": {
+      "ID": 1,
+      "Name": "Boundary | West",
+      "Color": "#344960"
+    },
+    "fa0cb10b-68ad-5bfa-ae2c-4e268e3bf24d": {
+      "ID": 2,
+      "Name": "Tidegate | 01",
+      "Color": "#308777"
+    },
+    "1a8dd8a6-2e77-507c-b306-9741a8718bdc": {
+      "ID": 3,
+      "Name": "Tidegate | 02",
+      "Color": "#308777"
+    },
+    "d25d1d4e-854b-50c8-958e-e16fc57329a4": {
+      "ID": 4,
+      "Name": "Tidegate | 03",
+      "Color": "#308777"
+    },
+    "4e2292aa-3155-50b5-8099-a7aa535089fb": {
+      "ID": 5,
+      "Name": "Tidegate | Arrival",
+      "Color": "#308777"
+    },
+    "34581034-3523-5b96-94e3-af26ca315dad": {
+      "ID": 6,
+      "Name": "Tidegate | 05",
+      "Color": "#308777"
+    },
+    "564f4ddd-877a-589a-a286-6d05164739f2": {
+      "ID": 7,
+      "Name": "Tidegate | 06",
+      "Color": "#308777"
+    },
+    "0224585e-3917-5fe6-ae1d-3cb3419d19ad": {
+      "ID": 8,
+      "Name": "Tidegate | 07",
+      "Color": "#308777"
+    },
+    "d38205ae-fb6e-543f-babf-eea1a4c60ca1": {
+      "ID": 9,
+      "Name": "Tidegate | 08",
+      "Color": "#308777"
+    },
+    "e7a8b0aa-b693-5d39-a87f-c01de914f2f9": {
+      "ID": 10,
+      "Name": "Tidegate | 09",
+      "Color": "#308777"
+    },
+    "3dad4907-ae1d-586e-ac41-9008f9b65201": {
+      "ID": 11,
+      "Name": "Tidegate | 10",
+      "Color": "#308777"
+    },
+    "af9b69fa-a1c1-5786-a83b-39f89cfd6819": {
+      "ID": 12,
+      "Name": "Tidegate | 11",
+      "Color": "#308777"
+    },
+    "48094e40-d6c8-5a13-a049-9a7535ff39c4": {
+      "ID": 13,
+      "Name": "Tidegate | 12",
+      "Color": "#308777"
+    },
+    "50919abf-bbf1-50b4-8808-3ce5bb463e63": {
+      "ID": 14,
+      "Name": "Tidegate | 13",
+      "Color": "#308777"
+    },
+    "c0eccc5f-2bdb-5c02-abff-57a470c9c964": {
+      "ID": 15,
+      "Name": "Tidegate | 14",
+      "Color": "#308777"
+    },
+    "89328b81-c0d2-5fcb-be4e-0bee4a7f6126": {
+      "ID": 16,
+      "Name": "Bell tower | 01",
+      "Color": "#317994"
+    },
+    "78670ad0-e517-56ca-ba35-06df89a3c2c7": {
+      "ID": 17,
+      "Name": "Bell tower | 02",
+      "Color": "#317994"
+    },
+    "6664a4d3-421e-5019-ba5a-dbe1feb5fe36": {
+      "ID": 18,
+      "Name": "Bell tower | 03",
+      "Color": "#317994"
+    },
+    "843740e3-59e6-5bad-a515-e47c1079a944": {
+      "ID": 19,
+      "Name": "Bell tower | 04",
+      "Color": "#317994"
+    },
+    "638ac5f2-ff3a-5496-8e3b-db4fe8d28af7": {
+      "ID": 20,
+      "Name": "Bell tower | 05",
+      "Color": "#317994"
+    },
+    "00c77901-173d-542c-8bf6-af04a480e2a9": {
+      "ID": 21,
+      "Name": "Lantern span | 01",
+      "Color": "#596BA0"
+    },
+    "26873e61-154e-5bfa-946f-a2e3f13717ec": {
+      "ID": 22,
+      "Name": "Lantern span | 02",
+      "Color": "#596BA0"
+    },
+    "fb1ec3ed-ba6f-5225-b68e-78fbe9867210": {
+      "ID": 23,
+      "Name": "Lantern span | 03",
+      "Color": "#596BA0"
+    },
+    "5cd2c9ac-544e-5fd9-805d-85a002ebbac0": {
+      "ID": 24,
+      "Name": "Lantern span | 04",
+      "Color": "#596BA0"
+    },
+    "44911d8a-a8dc-5800-b9c9-649c8b68cafd": {
+      "ID": 25,
+      "Name": "Lantern span | 05",
+      "Color": "#596BA0"
+    },
+    "43d151aa-f7d9-5132-95aa-3c9cd5e310a2": {
+      "ID": 26,
+      "Name": "Lantern span | 06",
+      "Color": "#596BA0"
+    },
+    "3274566c-b95b-5311-8353-21c2ed36a2ac": {
+      "ID": 27,
+      "Name": "Lantern span | 07",
+      "Color": "#596BA0"
+    },
+    "c61730b1-53e0-5696-bbe3-c8b992238878": {
+      "ID": 28,
+      "Name": "Sunken way | 01",
+      "Color": "#307C85"
+    },
+    "a09e0a78-8d58-5b53-b217-c03808700947": {
+      "ID": 29,
+      "Name": "Sunken way | 02",
+      "Color": "#307C85"
+    },
+    "93668827-0e86-5c3b-a7f0-2402d58e2690": {
+      "ID": 30,
+      "Name": "Sunken way | 03",
+      "Color": "#307C85"
+    },
+    "2eb44faa-ebd1-55bb-8673-3c72c46942d8": {
+      "ID": 31,
+      "Name": "Sunken way | 04",
+      "Color": "#307C85"
+    },
+    "b16aa3e3-bcb8-5148-9e7c-e1965c7e1286": {
+      "ID": 32,
+      "Name": "Sunken way | 05",
+      "Color": "#307C85"
+    },
+    "2c7063e4-ffe3-5db8-81c9-354b50b352b8": {
+      "ID": 33,
+      "Name": "Sunken way | 06",
+      "Color": "#307C85"
+    },
+    "85618d6d-99e1-597c-acc9-4d607e60aad2": {
+      "ID": 34,
+      "Name": "Sunken way | 07",
+      "Color": "#307C85"
+    },
+    "fd7ea57d-ffaf-5359-980e-1511fc02874c": {
+      "ID": 35,
+      "Name": "Sunken way | 08",
+      "Color": "#307C85"
+    },
+    "d92fcb7f-e95f-5136-aaa1-64aa16377107": {
+      "ID": 36,
+      "Name": "Sunken way | 09",
+      "Color": "#307C85"
+    },
+    "69175b20-178d-5aa7-9a64-3a148476d24e": {
+      "ID": 37,
+      "Name": "Sunken way | 10",
+      "Color": "#307C85"
+    },
+    "e0be8b61-3bb0-54d4-8774-9c48c5bb8e7e": {
+      "ID": 38,
+      "Name": "Sunken way | 11",
+      "Color": "#307C85"
+    },
+    "47a38b49-8bd5-5ddd-b247-8edad244501d": {
+      "ID": 39,
+      "Name": "Sunken way | 12",
+      "Color": "#307C85"
+    },
+    "fe5a0ad2-2551-573d-8a8c-f43ef637ff56": {
+      "ID": 40,
+      "Name": "Sunken way | 13",
+      "Color": "#307C85"
+    },
+    "91090b0a-6307-5172-9574-789657f46713": {
+      "ID": 41,
+      "Name": "Sunken way | 14",
+      "Color": "#307C85"
+    },
+    "69b3f2ed-f7c4-5605-a3ef-cfd2b9c0755f": {
+      "ID": 42,
+      "Name": "Sunken way | 15",
+      "Color": "#307C85"
+    },
+    "e355b087-3a1f-53ce-a8e5-f18e659c3bf7": {
+      "ID": 43,
+      "Name": "Sunken way | 16",
+      "Color": "#307C85"
+    },
+    "aebf16dd-a14f-5cb8-850c-fce35147b53c": {
+      "ID": 44,
+      "Name": "High keep | 01",
+      "Color": "#765684"
+    },
+    "e2340e04-5e26-5fdf-bcc4-1db7c38c7ef4": {
+      "ID": 45,
+      "Name": "High keep | 02",
+      "Color": "#765684"
+    },
+    "53bdfe19-5743-579f-8505-7e78e084e148": {
+      "ID": 46,
+      "Name": "High keep | 03",
+      "Color": "#765684"
+    },
+    "84ec2339-26a9-5f20-92f9-669bf4b754dd": {
+      "ID": 47,
+      "Name": "High keep | 04",
+      "Color": "#765684"
+    },
+    "672f74e5-573f-50c8-ac30-6db59ae74a53": {
+      "ID": 48,
+      "Name": "Beacon | 01",
+      "Color": "#AC553F"
+    },
+    "45a127ba-1b35-5d59-a7d0-857d45d0c15c": {
+      "ID": 49,
+      "Name": "Beacon | 02",
+      "Color": "#AC553F"
+    },
+    "748154c3-ff39-55f7-8896-460febf83327": {
+      "ID": 50,
+      "Name": "Beacon | 03",
+      "Color": "#AC553F"
+    },
+    "d60d7b95-7a6d-5775-b2ff-76088227560d": {
+      "ID": 51,
+      "Name": "Beacon | 04",
+      "Color": "#AC553F"
+    },
+    "0680adfb-0bb6-577a-aa85-0c6371658662": {
+      "ID": 52,
+      "Name": "Beacon | 05",
+      "Color": "#AC553F"
+    },
+    "79c4da9d-79d0-5102-84f6-cfc1de97dced": {
+      "ID": 53,
+      "Name": "Beacon | 06",
+      "Color": "#AC553F"
+    },
+    "69a9e04a-3a78-5ba3-aaf3-d60516ce5c7d": {
+      "ID": 54,
+      "Name": "Beacon | Crown",
+      "Color": "#FFBE59"
+    },
+    "8d6338b0-e4d7-5708-a85d-3d648eb60a0e": {
+      "ID": 55,
+      "Name": "Harbor | Lift 01",
+      "Color": "#C65230"
+    },
+    "36d8cbee-f65b-5baa-913d-b8d5cd097193": {
+      "ID": 56,
+      "Name": "Harbor | Lift 02",
+      "Color": "#C65230"
+    },
+    "619aeeeb-bfc0-5e31-9ad7-3afa062af674": {
+      "ID": 57,
+      "Name": "Harbor | Lift 03",
+      "Color": "#C65230"
+    },
+    "11b1cb2a-e789-51c6-a2cb-4375ca72cbd5": {
+      "ID": 58,
+      "Name": "Harbor | Lift 04",
+      "Color": "#C65230"
+    },
+    "dd991b89-7daa-5c85-87cb-f743b70a9467": {
+      "ID": 59,
+      "Name": "Harbor | Watch platform",
+      "Color": "#308777"
+    },
+    "928760de-5a23-5e48-8c78-a41fb4ab6d2c": {
+      "ID": 60,
+      "Name": "Harbor | Keel",
+      "Color": "#255264"
+    },
+    "885c5120-bdd6-5768-ad4a-3b3c769df88c": {
+      "ID": 61,
+      "Name": "Harbor | Lower keel",
+      "Color": "#1E2941"
+    },
+    "330d74a5-7d9c-57f2-ae49-16c745162e9e": {
+      "ID": 62,
+      "Name": "Harbor | Lamp",
+      "Color": "#68D4BD"
+    },
+    "6b243e80-d8f1-5fa5-b680-8a7817b7247e": {
+      "ID": 63,
+      "Name": "Tidegate | Lift 01",
+      "Color": "#C65230"
+    },
+    "45abc33f-b3f8-5e95-9792-abed38c89d78": {
+      "ID": 64,
+      "Name": "Tidegate | Lift 02",
+      "Color": "#C65230"
+    },
+    "8dbed9ad-1541-5905-a242-cbe0eb3b2ad1": {
+      "ID": 65,
+      "Name": "Tidegate | Lift 03",
+      "Color": "#C65230"
+    },
+    "71940ba1-4306-51e2-9eb9-2aae3cf7bcea": {
+      "ID": 66,
+      "Name": "Tidegate | Lift 04",
+      "Color": "#C65230"
+    },
+    "892fb72d-1383-54ca-8cb7-93626b474409": {
+      "ID": 67,
+      "Name": "Tidegate | Ferry",
+      "Color": "#308777"
+    },
+    "ac28486c-62b7-5a1d-a921-e096212ae973": {
+      "ID": 68,
+      "Name": "Ferry | Hull",
+      "Color": "#255264"
+    },
+    "0c7056ef-c9fa-53ff-8453-9079121c3589": {
+      "ID": 69,
+      "Name": "Bell tower | Lift 01",
+      "Color": "#C65230"
+    },
+    "f52c947d-4a2a-5265-bd65-1ceb40bde1c9": {
+      "ID": 70,
+      "Name": "Bell tower | Lift 02",
+      "Color": "#C65230"
+    },
+    "0c06b329-e610-5a04-94ab-4cd4256e1665": {
+      "ID": 71,
+      "Name": "Bell tower | Lift 03",
+      "Color": "#C65230"
+    },
+    "b76930ea-c5ba-56a1-b548-7676acee0d46": {
+      "ID": 72,
+      "Name": "Bell tower | Lift 04",
+      "Color": "#C65230"
+    },
+    "b3f0c022-e74d-5f31-bb4d-628ce2e3b17d": {
+      "ID": 73,
+      "Name": "Bell tower | Lift 05",
+      "Color": "#C65230"
+    },
+    "40257867-4171-5f45-ae31-ea9558bfa729": {
+      "ID": 74,
+      "Name": "Lantern span | Lift 01",
+      "Color": "#C65230"
+    },
+    "a169d05b-491a-5e52-b9a8-eb1f567c9056": {
+      "ID": 75,
+      "Name": "Lantern span | Lift 02",
+      "Color": "#C65230"
+    },
+    "5566407b-fcf3-5bee-aacc-e11d80de941d": {
+      "ID": 76,
+      "Name": "Lantern span | Lift 03",
+      "Color": "#C65230"
+    },
+    "195b222c-0683-539b-b53a-5d646923e2ea": {
+      "ID": 77,
+      "Name": "Lantern span | Lift 04",
+      "Color": "#C65230"
+    },
+    "e54e8559-3e3c-5c51-afa5-927954c3fe94": {
+      "ID": 78,
+      "Name": "Lantern span | Lift 05",
+      "Color": "#C65230"
+    },
+    "505b01fe-a5ce-5b0d-a368-2346d4ebcd1e": {
+      "ID": 79,
+      "Name": "Lantern span | Lift 06",
+      "Color": "#C65230"
+    },
+    "3d925fc3-04a3-519c-b448-9fec18663580": {
+      "ID": 80,
+      "Name": "Lantern span | West lantern",
+      "Color": "#596BA0"
+    },
+    "59aaf8df-5541-5464-80a7-a530d90e594d": {
+      "ID": 81,
+      "Name": "Lantern | Bridge",
+      "Color": "#3D466D"
+    },
+    "3011f1e8-8dd7-5193-ac1b-f84c5dd7c27b": {
+      "ID": 82,
+      "Name": "Lantern | Corbel",
+      "Color": "#1E2941"
+    },
+    "9378b41a-4a09-5ad8-b534-275d4c3a55df": {
+      "ID": 83,
+      "Name": "Lantern | Light",
+      "Color": "#FFBE59"
+    },
+    "84176ab5-85cc-54b7-b7a9-429849bcce45": {
+      "ID": 84,
+      "Name": "Lantern | Foot",
+      "Color": "#1E2941"
+    },
+    "1da3891d-06d2-5aaa-be71-762f240e7582": {
+      "ID": 85,
+      "Name": "Lantern span | East lantern",
+      "Color": "#596BA0"
+    },
+    "3df2ffd9-6dd2-5c28-a580-33025f167fed": {
+      "ID": 86,
+      "Name": "Lantern | Bridge",
+      "Color": "#3D466D"
+    },
+    "bd3d2543-6cee-5c1c-a827-2a2f80c91972": {
+      "ID": 87,
+      "Name": "Lantern | Corbel",
+      "Color": "#1E2941"
+    },
+    "b5188284-4d61-5a55-937b-f55fcf776562": {
+      "ID": 88,
+      "Name": "Lantern | Light",
+      "Color": "#FFBE59"
+    },
+    "15e596ef-45e1-5ed7-8c83-09c740015a99": {
+      "ID": 89,
+      "Name": "Lantern | Foot",
+      "Color": "#1E2941"
+    },
+    "0d6470b4-bead-5d77-a371-85f2a8d85d51": {
+      "ID": 90,
+      "Name": "Vault | Lift 01",
+      "Color": "#C65230"
+    },
+    "7ebe7a2b-65f2-54c6-996f-5f0b1642e553": {
+      "ID": 91,
+      "Name": "Vault | Lift 02",
+      "Color": "#C65230"
+    },
+    "3b45a2d2-f0f0-526e-9e6a-591bfbe1033d": {
+      "ID": 92,
+      "Name": "Vault | Lift 03",
+      "Color": "#C65230"
+    },
+    "160271fe-97f2-56b7-a261-1f1ed78ae4d5": {
+      "ID": 93,
+      "Name": "Vault | Lift 04",
+      "Color": "#C65230"
+    },
+    "beba6d24-df07-57c3-9766-cea22b9fbf05": {
+      "ID": 94,
+      "Name": "Vault | Lift 05",
+      "Color": "#C65230"
+    },
+    "f8d13462-06c2-5231-9633-9791c1bf41ce": {
+      "ID": 95,
+      "Name": "Vault | Arch 01",
+      "Color": "#596BA0"
+    },
+    "359d2905-f5e6-5a23-8c7c-f4096c809a15": {
+      "ID": 96,
+      "Name": "Vault | Arch 02",
+      "Color": "#596BA0"
+    },
+    "5a62dfa8-68dd-5194-a033-2ef253e84879": {
+      "ID": 97,
+      "Name": "Vault | Arch 03",
+      "Color": "#765684"
+    },
+    "2816d5af-54cc-531e-9e2c-6825bfdfdd1e": {
+      "ID": 98,
+      "Name": "Vault | Arch 04",
+      "Color": "#765684"
+    },
+    "507638af-87d4-5a6c-8c84-c04aa75f5abe": {
+      "ID": 99,
+      "Name": "Vault | Arch 05",
+      "Color": "#765684"
+    },
+    "e608f945-3138-558e-a1cb-110f2255d0d5": {
+      "ID": 100,
+      "Name": "Vault | Arch 06",
+      "Color": "#765684"
+    },
+    "2bd540da-2110-5b89-9642-c09fe18b6408": {
+      "ID": 101,
+      "Name": "Vault | Arch 07",
+      "Color": "#765684"
+    },
+    "97432b8a-2ba2-5d77-9eb0-7ceade6a2594": {
+      "ID": 102,
+      "Name": "Vault | Arch 08",
+      "Color": "#765684"
+    },
+    "327b4df7-a5e5-55b4-bd04-c3ce786adb4b": {
+      "ID": 103,
+      "Name": "High keep | Lift 01",
+      "Color": "#C65230"
+    },
+    "187c8b2a-6830-55f3-9ddd-3a20e1baf73f": {
+      "ID": 104,
+      "Name": "High keep | Lift 02",
+      "Color": "#C65230"
+    },
+    "72c2814f-733d-596a-8578-eff356358543": {
+      "ID": 105,
+      "Name": "High keep | Lift 03",
+      "Color": "#C65230"
+    },
+    "4259f302-a14a-5d3f-bb73-47d976fbfe9c": {
+      "ID": 106,
+      "Name": "High keep | Lift 04",
+      "Color": "#C65230"
+    },
+    "cce04709-3500-54d3-b37e-d6aed8636fa7": {
+      "ID": 107,
+      "Name": "High keep | West roof",
+      "Color": "#765684"
+    },
+    "1be310ac-395d-54e3-85fb-32a78bbba4ec": {
+      "ID": 108,
+      "Name": "High keep | Belfry",
+      "Color": "#765684"
+    },
+    "c37a93c9-d899-59c9-af27-c45a5aa6dc87": {
+      "ID": 109,
+      "Name": "High keep | East roof",
+      "Color": "#765684"
+    },
+    "ffde3ed5-73be-5a59-a7b8-34d0ca831a37": {
+      "ID": 110,
+      "Name": "Keep | Upper tower",
+      "Color": "#4C3C62"
+    },
+    "d09e4602-0669-543c-9a0d-09e2fa221c45": {
+      "ID": 111,
+      "Name": "Keep | Vault",
+      "Color": "#4C3C62"
+    },
+    "2cdfcb9a-d20e-50ae-96f3-640b7a83fcc7": {
+      "ID": 112,
+      "Name": "Keep | Buttress",
+      "Color": "#1E2941"
+    },
+    "cc4ed724-6acb-5c14-bdfb-96f02769e0e9": {
+      "ID": 113,
+      "Name": "Keep | Sconce",
+      "Color": "#FFBE59"
+    },
+    "f5707812-7afc-5e5c-ba28-96f3385fbebb": {
+      "ID": 114,
+      "Name": "Keep | Plinth",
+      "Color": "#1E2941"
+    },
+    "ecc692c6-d49d-5e19-999a-dc541232ca14": {
+      "ID": 115,
+      "Name": "Keep | Buttress",
+      "Color": "#1E2941"
+    },
+    "02fb2600-5c1a-5224-962b-04b95caeb65e": {
+      "ID": 116,
+      "Name": "Keep | Sconce",
+      "Color": "#FFBE59"
+    },
+    "d20d76f0-5f7a-51b1-a90a-53dc9aacd94d": {
+      "ID": 117,
+      "Name": "Keep | Plinth",
+      "Color": "#1E2941"
+    },
+    "b34b8108-28c2-51e4-a009-46a64e9c503a": {
+      "ID": 118,
+      "Name": "Masonry | 001",
+      "Color": "#255264"
+    },
+    "75f984bb-635d-53f2-a3a3-74f647e453f2": {
+      "ID": 119,
+      "Name": "Masonry | 002",
+      "Color": "#1E2941"
+    },
+    "a31829ba-0d1c-5258-beb1-7ed5c56721fe": {
+      "ID": 120,
+      "Name": "Masonry | 003",
+      "Color": "#255264"
+    },
+    "6d0bddcb-ce68-520c-a4ee-89496bfb6599": {
+      "ID": 121,
+      "Name": "Masonry | 004",
+      "Color": "#1E2941"
+    },
+    "db46c941-ae54-587b-b441-1256d0523aad": {
+      "ID": 122,
+      "Name": "Masonry | 005",
+      "Color": "#1E2941"
+    },
+    "52ee8bd3-d75b-50a3-8e40-97554315b2d6": {
+      "ID": 123,
+      "Name": "Masonry | 006",
+      "Color": "#1E2941"
+    },
+    "8da0c189-a2e0-5b6f-9c5c-70b237c02d2a": {
+      "ID": 124,
+      "Name": "Window | 007",
+      "Color": "#68D4BD"
+    },
+    "8478a1ff-ec8e-5a51-ae19-94ff408d3000": {
+      "ID": 125,
+      "Name": "Masonry | 008",
+      "Color": "#1E2941"
+    },
+    "e0a55fc1-bdb8-51cc-86fa-fbad665bc055": {
+      "ID": 126,
+      "Name": "Masonry | 009",
+      "Color": "#255264"
+    },
+    "e00e2a5c-46ce-5403-87f0-820ab32318d9": {
+      "ID": 127,
+      "Name": "Masonry | 010",
+      "Color": "#255264"
+    },
+    "e70c7fa6-9bea-5f96-bcb4-ab601f9626d3": {
+      "ID": 128,
+      "Name": "Masonry | 011",
+      "Color": "#255264"
+    },
+    "65e4859f-ab97-5d05-81bd-7c641039a50a": {
+      "ID": 129,
+      "Name": "Masonry | 012",
+      "Color": "#255264"
+    },
+    "c612a480-c470-57f0-b013-464a8937c00b": {
+      "ID": 130,
+      "Name": "Masonry | 013",
+      "Color": "#1E2941"
+    },
+    "7bc7108b-d0d3-5f3a-bbbc-a84cf68f0633": {
+      "ID": 131,
+      "Name": "Masonry | 014",
+      "Color": "#255264"
+    },
+    "0a1c713e-6396-596e-805c-6d92af6224b8": {
+      "ID": 132,
+      "Name": "Masonry | 015",
+      "Color": "#255264"
+    },
+    "771361cf-89cd-5f8f-8a01-ab9ca9e098fa": {
+      "ID": 133,
+      "Name": "Masonry | 016",
+      "Color": "#1E2941"
+    },
+    "979cc90f-176f-5af9-b56e-363f591c4430": {
+      "ID": 134,
+      "Name": "Masonry | 017",
+      "Color": "#255264"
+    },
+    "9b41be62-0913-54ad-b33a-0bd980d1709e": {
+      "ID": 135,
+      "Name": "Masonry | 018",
+      "Color": "#1E2941"
+    },
+    "a53342b4-2443-52ba-b6fe-0cf9211a1e52": {
+      "ID": 136,
+      "Name": "Masonry | 019",
+      "Color": "#1E2941"
+    },
+    "e6c374a1-37bc-58ca-a187-377fbf5f5217": {
+      "ID": 137,
+      "Name": "Masonry | 020",
+      "Color": "#255264"
+    },
+    "fe41c71e-3b36-5a24-83dd-09e5c962ce0d": {
+      "ID": 138,
+      "Name": "Masonry | 021",
+      "Color": "#1E2941"
+    },
+    "b7474b79-1a76-528e-8049-f2db8797a0bc": {
+      "ID": 139,
+      "Name": "Masonry | 022",
+      "Color": "#255264"
+    },
+    "cefe4624-ca7b-58b7-973b-e93c452457dd": {
+      "ID": 140,
+      "Name": "Masonry | 023",
+      "Color": "#1E2941"
+    },
+    "79b6f5da-8fc6-572e-a7b2-ffdd51071e87": {
+      "ID": 141,
+      "Name": "Masonry | 024",
+      "Color": "#1E2941"
+    },
+    "5a2ab7bf-18e1-5a59-9873-d134da9efd10": {
+      "ID": 142,
+      "Name": "Masonry | 025",
+      "Color": "#255264"
+    },
+    "30a28af5-4d04-54a8-8810-31bb9fbf2e55": {
+      "ID": 143,
+      "Name": "Window | 026",
+      "Color": "#68D4BD"
+    },
+    "81824043-25d7-57de-9322-987e3439a296": {
+      "ID": 144,
+      "Name": "Masonry | 027",
+      "Color": "#255264"
+    },
+    "c69dd742-5562-5b6b-9019-345ccdbb36e9": {
+      "ID": 145,
+      "Name": "Masonry | 028",
+      "Color": "#1E2941"
+    },
+    "74178505-bbc2-519b-b8d5-b2332176ea9c": {
+      "ID": 146,
+      "Name": "Masonry | 029",
+      "Color": "#255264"
+    },
+    "85846b1d-e2a1-5a6b-b06e-c71fd4c3c88c": {
+      "ID": 147,
+      "Name": "Masonry | 030",
+      "Color": "#255264"
+    },
+    "7a687f75-33df-5562-98c4-af6272f99090": {
+      "ID": 148,
+      "Name": "Masonry | 031",
+      "Color": "#1E2941"
+    },
+    "2bfe2d71-71bb-585b-be5c-2742b1fa646f": {
+      "ID": 149,
+      "Name": "Masonry | 032",
+      "Color": "#255264"
+    },
+    "ee679b06-3a81-5ec3-b365-018284a4c5fd": {
+      "ID": 150,
+      "Name": "Masonry | 033",
+      "Color": "#255264"
+    },
+    "ac7a82c5-f464-5bca-892c-a9ed89435a15": {
+      "ID": 151,
+      "Name": "Masonry | 034",
+      "Color": "#255264"
+    },
+    "fcb69a51-23e8-5883-994b-98547b2b67e7": {
+      "ID": 152,
+      "Name": "Masonry | 035",
+      "Color": "#1E2941"
+    },
+    "5c0c0e83-5b81-53c4-9d91-fac5f1b82ffa": {
+      "ID": 153,
+      "Name": "Masonry | 036",
+      "Color": "#1E2941"
+    },
+    "178f4f3c-a576-5527-a7da-216d773a2347": {
+      "ID": 154,
+      "Name": "Masonry | 037",
+      "Color": "#1E2941"
+    },
+    "eeec4662-9199-5b5e-942d-ae728faa9fd4": {
+      "ID": 155,
+      "Name": "Masonry | 038",
+      "Color": "#255264"
+    },
+    "357b2fa7-cef8-51af-ad95-f765fac06757": {
+      "ID": 156,
+      "Name": "Masonry | 039",
+      "Color": "#255264"
+    },
+    "c23f481a-f778-5272-8906-71f595e86585": {
+      "ID": 157,
+      "Name": "Masonry | 040",
+      "Color": "#1E2941"
+    },
+    "f5fc3504-afa6-530d-b5ad-419be5e07cd8": {
+      "ID": 158,
+      "Name": "Masonry | 041",
+      "Color": "#255264"
+    },
+    "ffdbbf79-5291-5992-ba49-67536cd3ebf1": {
+      "ID": 159,
+      "Name": "Masonry | 042",
+      "Color": "#1E2941"
+    },
+    "2a2e8bf2-cde6-530f-ac07-ea5926e91a2c": {
+      "ID": 160,
+      "Name": "Masonry | 043",
+      "Color": "#1E2941"
+    },
+    "1ebc6327-52d2-52f0-bc92-37aaeeb361d1": {
+      "ID": 161,
+      "Name": "Masonry | 044",
+      "Color": "#1E2941"
+    },
+    "4ce2b236-cfcc-5453-89a3-81b3a9e65bf4": {
+      "ID": 162,
+      "Name": "Masonry | 045",
+      "Color": "#304F6D"
+    },
+    "fe780b18-6c94-5538-900c-52ce85837c19": {
+      "ID": 163,
+      "Name": "Masonry | 046",
+      "Color": "#304F6D"
+    },
+    "dfeecf68-8be0-5490-882d-9a1dfbf279ef": {
+      "ID": 164,
+      "Name": "Window | 047",
+      "Color": "#68D4BD"
+    },
+    "89f90d62-30ca-5e18-961d-7f19385e918d": {
+      "ID": 165,
+      "Name": "Masonry | 048",
+      "Color": "#304F6D"
+    },
+    "ed61da97-71c8-5858-8366-06288096339d": {
+      "ID": 166,
+      "Name": "Masonry | 049",
+      "Color": "#304F6D"
+    },
+    "5658ef4f-6cd1-56a2-be0e-5d34353a638c": {
+      "ID": 167,
+      "Name": "Masonry | 050",
+      "Color": "#304F6D"
+    },
+    "4a7dae42-9c81-52cb-87a3-cee41cf2aaa5": {
+      "ID": 168,
+      "Name": "Window | 051",
+      "Color": "#68D4BD"
+    },
+    "36d49c87-ed3a-50aa-9f35-901155a17c2f": {
+      "ID": 169,
+      "Name": "Masonry | 052",
+      "Color": "#304F6D"
+    },
+    "18c76267-cc99-5c9f-92f1-7a6f8c904504": {
+      "ID": 170,
+      "Name": "Masonry | 053",
+      "Color": "#304F6D"
+    },
+    "15b8b2ab-4e43-5e8a-8217-7b75e15415d7": {
+      "ID": 171,
+      "Name": "Masonry | 054",
+      "Color": "#1E2941"
+    },
+    "972e240a-99ec-5172-9869-c31fced28c9e": {
+      "ID": 172,
+      "Name": "Masonry | 055",
+      "Color": "#1E2941"
+    },
+    "0fcad17c-fdd8-59f1-927c-711e915b7a00": {
+      "ID": 173,
+      "Name": "Masonry | 056",
+      "Color": "#304F6D"
+    },
+    "64e7f8d9-db36-5b74-8b65-993fc1ab978f": {
+      "ID": 174,
+      "Name": "Masonry | 057",
+      "Color": "#1E2941"
+    },
+    "79f9fc6d-5c2c-5f70-a671-268ca8dd32aa": {
+      "ID": 175,
+      "Name": "Masonry | 058",
+      "Color": "#1E2941"
+    },
+    "973823e7-af7d-5da6-bc3d-cf7ca5c4466e": {
+      "ID": 176,
+      "Name": "Masonry | 059",
+      "Color": "#304F6D"
+    },
+    "6fbaf4d4-e466-5797-862a-93040717c790": {
+      "ID": 177,
+      "Name": "Masonry | 060",
+      "Color": "#1E2941"
+    },
+    "8c58a0b7-f69f-5481-b352-f9a0d4a825a7": {
+      "ID": 178,
+      "Name": "Masonry | 061",
+      "Color": "#304F6D"
+    },
+    "030d1b4a-a42b-5582-bb26-b7da6d84d9fa": {
+      "ID": 179,
+      "Name": "Masonry | 062",
+      "Color": "#1E2941"
+    },
+    "ab733224-80ad-5fb7-a953-eab9086b046b": {
+      "ID": 180,
+      "Name": "Masonry | 063",
+      "Color": "#1E2941"
+    },
+    "b0d4b083-a540-5080-8b90-2e1da9518057": {
+      "ID": 181,
+      "Name": "Masonry | 064",
+      "Color": "#1E2941"
+    },
+    "0056378c-9da2-527b-b437-43c7c17e0486": {
+      "ID": 182,
+      "Name": "Masonry | 065",
+      "Color": "#304F6D"
+    },
+    "16e9c3fe-58bd-5e4a-9f77-3e7430eceef0": {
+      "ID": 183,
+      "Name": "Masonry | 066",
+      "Color": "#304F6D"
+    },
+    "2d35e285-473a-55a4-befe-379b4d48e6f8": {
+      "ID": 184,
+      "Name": "Masonry | 067",
+      "Color": "#1E2941"
+    },
+    "409bbf26-2ae2-5069-8aef-cecc7d1feead": {
+      "ID": 185,
+      "Name": "Masonry | 068",
+      "Color": "#3D466D"
+    },
+    "f41aa6f4-7d44-5b0a-bf1b-ce7081cd4e1f": {
+      "ID": 186,
+      "Name": "Masonry | 069",
+      "Color": "#3D466D"
+    },
+    "e80368ae-ba14-5a6c-8edd-6bbb54261472": {
+      "ID": 187,
+      "Name": "Masonry | 070",
+      "Color": "#3D466D"
+    },
+    "1a495d0a-58e9-5a19-966f-a5dcc4424f59": {
+      "ID": 188,
+      "Name": "Masonry | 071",
+      "Color": "#1E2941"
+    },
+    "6d294359-6bda-5925-b2f6-d3709e995f78": {
+      "ID": 189,
+      "Name": "Masonry | 072",
+      "Color": "#1E2941"
+    },
+    "5c6912f1-b8a8-5cbd-87fc-2f914f02c8f8": {
+      "ID": 190,
+      "Name": "Masonry | 073",
+      "Color": "#1E2941"
+    },
+    "218ba95f-e394-549d-a973-449b28e5346d": {
+      "ID": 191,
+      "Name": "Masonry | 074",
+      "Color": "#344960"
+    },
+    "6d2db5d4-6b6e-5bfb-83b2-d88487f0b039": {
+      "ID": 192,
+      "Name": "Masonry | 075",
+      "Color": "#1E2941"
+    },
+    "7d4c6424-f367-5269-b70c-48f66b2380bc": {
+      "ID": 193,
+      "Name": "Window | 076",
+      "Color": "#FFBE59"
+    },
+    "bfa2846c-478a-5e08-a0a3-19a432eada87": {
+      "ID": 194,
+      "Name": "Masonry | 077",
+      "Color": "#3D466D"
+    },
+    "abfd5104-5e3e-52ea-a45e-2876b5bead11": {
+      "ID": 195,
+      "Name": "Masonry | 078",
+      "Color": "#3D466D"
+    },
+    "dd529956-c20d-5bf7-a3fc-2073cd4f175c": {
+      "ID": 196,
+      "Name": "Masonry | 079",
+      "Color": "#1E2941"
+    },
+    "a0ad6b86-445b-5472-8451-46f732a34503": {
+      "ID": 197,
+      "Name": "Masonry | 080",
+      "Color": "#1E2941"
+    },
+    "3011a5e5-2300-5d30-8884-451fa59c5173": {
+      "ID": 198,
+      "Name": "Window | 081",
+      "Color": "#FFBE59"
+    },
+    "b3b4fffa-91c8-50bc-870c-2dd40cdb1ada": {
+      "ID": 199,
+      "Name": "Masonry | 082",
+      "Color": "#3D466D"
+    },
+    "14850b92-5e0c-5509-b422-0587f23c93aa": {
+      "ID": 200,
+      "Name": "Masonry | 083",
+      "Color": "#3D466D"
+    },
+    "7589d66b-2777-5d97-aec8-5d3641989c60": {
+      "ID": 201,
+      "Name": "Masonry | 084",
+      "Color": "#1E2941"
+    },
+    "aac6eb57-62ac-5566-9ece-838b872950cc": {
+      "ID": 202,
+      "Name": "Masonry | 085",
+      "Color": "#3D466D"
+    },
+    "d1302f82-5fc2-5a6d-9899-b489bfb7d002": {
+      "ID": 203,
+      "Name": "Masonry | 086",
+      "Color": "#1E2941"
+    },
+    "e4463136-ab6c-542d-ac73-43f76d4fe0d8": {
+      "ID": 204,
+      "Name": "Masonry | 087",
+      "Color": "#3D466D"
+    },
+    "f7321574-868e-55a3-ab23-7354b9ce0e56": {
+      "ID": 205,
+      "Name": "Masonry | 088",
+      "Color": "#3D466D"
+    },
+    "6f838738-d870-5f06-a57e-3614fb7a4d83": {
+      "ID": 206,
+      "Name": "Window | 089",
+      "Color": "#FFBE59"
+    },
+    "52b98957-09b3-5d3b-a334-d515d2aff0d1": {
+      "ID": 207,
+      "Name": "Masonry | 090",
+      "Color": "#3D466D"
+    },
+    "994b265f-40fd-5ac5-9f27-ee53b422abd9": {
+      "ID": 208,
+      "Name": "Window | 091",
+      "Color": "#FFBE59"
+    },
+    "85d7382f-3825-58b8-a398-a83559b48f05": {
+      "ID": 209,
+      "Name": "Masonry | 092",
+      "Color": "#3D466D"
+    },
+    "237705b3-3f9a-54aa-b412-8b9f01bef5b9": {
+      "ID": 210,
+      "Name": "Masonry | 093",
+      "Color": "#3D466D"
+    },
+    "80f8dd86-41da-54ac-b04b-06169bcf55f7": {
+      "ID": 211,
+      "Name": "Masonry | 094",
+      "Color": "#1E2941"
+    },
+    "87315b47-c872-5bf4-8a0e-3963d080ccd4": {
+      "ID": 212,
+      "Name": "Masonry | 095",
+      "Color": "#1E2941"
+    },
+    "ab141347-8136-5ff2-9e88-531a209f06b9": {
+      "ID": 213,
+      "Name": "Masonry | 096",
+      "Color": "#1E2941"
+    },
+    "d68cdb91-f9c1-57aa-ad47-79afddeebe79": {
+      "ID": 214,
+      "Name": "Masonry | 097",
+      "Color": "#1E2941"
+    },
+    "341ec1ec-2fea-518b-b50e-a4e927150a47": {
+      "ID": 215,
+      "Name": "Masonry | 098",
+      "Color": "#3D466D"
+    },
+    "7443a620-650a-5014-ab51-8978130ffa34": {
+      "ID": 216,
+      "Name": "Masonry | 099",
+      "Color": "#3D466D"
+    },
+    "d04d7357-fa59-532d-9755-24cfc60494de": {
+      "ID": 217,
+      "Name": "Masonry | 100",
+      "Color": "#3D466D"
+    },
+    "b876c886-283a-5558-8ad7-84ad921817ac": {
+      "ID": 218,
+      "Name": "Masonry | 101",
+      "Color": "#3D466D"
+    },
+    "6788c703-dea0-5f3a-8926-8ae0fa0193c2": {
+      "ID": 219,
+      "Name": "Masonry | 102",
+      "Color": "#3D466D"
+    },
+    "de3c212f-c224-5563-81b8-600446626531": {
+      "ID": 220,
+      "Name": "Masonry | 103",
+      "Color": "#3D466D"
+    },
+    "38d97b40-b4e3-5599-b642-e6dd8540ef46": {
+      "ID": 221,
+      "Name": "Masonry | 104",
+      "Color": "#1E2941"
+    },
+    "8b6db665-cfcf-5880-818c-556756ecd9d4": {
+      "ID": 222,
+      "Name": "Masonry | 105",
+      "Color": "#3D466D"
+    },
+    "853e181f-14c9-51c8-abc1-9ad0cdaea8fa": {
+      "ID": 223,
+      "Name": "Masonry | 106",
+      "Color": "#20405A"
+    },
+    "5afbdc31-5529-5991-94a3-7bb3d327f1c3": {
+      "ID": 224,
+      "Name": "Masonry | 107",
+      "Color": "#20405A"
+    },
+    "fa15c164-f8c0-536b-943f-5df4a36acb1d": {
+      "ID": 225,
+      "Name": "Masonry | 108",
+      "Color": "#1E2941"
+    },
+    "a320bc18-ecba-5e7a-ad15-12e7218a9afa": {
+      "ID": 226,
+      "Name": "Masonry | 109",
+      "Color": "#20405A"
+    },
+    "f947e87f-171f-575d-81c1-744ffc9dab3f": {
+      "ID": 227,
+      "Name": "Masonry | 110",
+      "Color": "#20405A"
+    },
+    "5df9cab8-3599-50b2-a04f-a765abd91b59": {
+      "ID": 228,
+      "Name": "Masonry | 111",
+      "Color": "#20405A"
+    },
+    "bc70833d-9123-5b31-9b42-70e4b1ed6d7a": {
+      "ID": 229,
+      "Name": "Masonry | 112",
+      "Color": "#1E2941"
+    },
+    "ccc02be8-e4ee-5f36-9dbe-826b01bd5f33": {
+      "ID": 230,
+      "Name": "Masonry | 113",
+      "Color": "#20405A"
+    },
+    "2d724a94-143b-54d9-b2d7-35255b6c3ae1": {
+      "ID": 231,
+      "Name": "Masonry | 114",
+      "Color": "#3D466D"
+    },
+    "33cd7b86-82fa-5c98-b1bb-870b5b3808a6": {
+      "ID": 232,
+      "Name": "Masonry | 115",
+      "Color": "#1E2941"
+    },
+    "30c67950-4446-58e7-9816-82e145ad9063": {
+      "ID": 233,
+      "Name": "Masonry | 116",
+      "Color": "#1E2941"
+    },
+    "043ab5a3-a77d-506f-af5c-3aa253d6108e": {
+      "ID": 234,
+      "Name": "Window | 117",
+      "Color": "#68D4BD"
+    },
+    "dc962e31-98ed-5f3c-96a6-3085cdfaec57": {
+      "ID": 235,
+      "Name": "Masonry | 118",
+      "Color": "#20405A"
+    },
+    "b722558e-1799-5e5f-9938-2d37e9eb65e9": {
+      "ID": 236,
+      "Name": "Masonry | 119",
+      "Color": "#20405A"
+    },
+    "aa73a71b-6ae9-5d5d-8989-1138640e5049": {
+      "ID": 237,
+      "Name": "Masonry | 120",
+      "Color": "#20405A"
+    },
+    "182ed1f9-b94e-58a0-8c2d-e828dd0e8331": {
+      "ID": 238,
+      "Name": "Masonry | 121",
+      "Color": "#3D466D"
+    },
+    "cc339a30-8fd6-5ee2-905b-2ea1fc82d638": {
+      "ID": 239,
+      "Name": "Masonry | 122",
+      "Color": "#1E2941"
+    },
+    "569e2738-e913-59b3-a049-0fdaf131d74c": {
+      "ID": 240,
+      "Name": "Window | 123",
+      "Color": "#68D4BD"
+    },
+    "a37960b5-5001-5725-a94b-7a22ca85de22": {
+      "ID": 241,
+      "Name": "Masonry | 124",
+      "Color": "#20405A"
+    },
+    "125f91ce-55a5-53dd-aad0-24d445505d6f": {
+      "ID": 242,
+      "Name": "Masonry | 125",
+      "Color": "#1E2941"
+    },
+    "2fda067c-586b-591f-a3ac-801271dc3e53": {
+      "ID": 243,
+      "Name": "Masonry | 126",
+      "Color": "#20405A"
+    },
+    "994c0bf3-939d-5a79-b9e5-d5ea5d3dff0f": {
+      "ID": 244,
+      "Name": "Masonry | 127",
+      "Color": "#1E2941"
+    },
+    "936d7e1f-c24c-5e1f-b3a0-7db1169f2841": {
+      "ID": 245,
+      "Name": "Masonry | 128",
+      "Color": "#20405A"
+    },
+    "4c5d4ae4-deb9-5ab6-a2c7-f98e54da29b6": {
+      "ID": 246,
+      "Name": "Masonry | 129",
+      "Color": "#1E2941"
+    },
+    "bd1be0b3-1dd5-5b40-a5dc-ea7fcc49a98a": {
+      "ID": 247,
+      "Name": "Masonry | 130",
+      "Color": "#4C3C62"
+    },
+    "be83f871-7b46-5f40-a098-e989dc7157af": {
+      "ID": 248,
+      "Name": "Masonry | 131",
+      "Color": "#4C3C62"
+    },
+    "3c0bc75c-28ca-5268-b178-0adc2242016f": {
+      "ID": 249,
+      "Name": "Masonry | 132",
+      "Color": "#1E2941"
+    },
+    "2589189f-a264-5b3f-bec5-10733571a23a": {
+      "ID": 250,
+      "Name": "Window | 133",
+      "Color": "#FFBE59"
+    },
+    "1c900b0e-0f7a-5fc9-a178-1d87e177811c": {
+      "ID": 251,
+      "Name": "Masonry | 134",
+      "Color": "#4C3C62"
+    },
+    "8a069873-0703-571c-99d9-a904033eed24": {
+      "ID": 252,
+      "Name": "Masonry | 135",
+      "Color": "#1E2941"
+    },
+    "c50427e4-0b09-5e7a-9b03-c7a8da254582": {
+      "ID": 253,
+      "Name": "Window | 136",
+      "Color": "#68D4BD"
+    },
+    "576f556c-c54b-52ec-832d-c62725b579cf": {
+      "ID": 254,
+      "Name": "Masonry | 137",
+      "Color": "#20405A"
+    },
+    "b8ac41f2-bfa9-5569-ba58-5f3dd4810e03": {
+      "ID": 255,
+      "Name": "Masonry | 138",
+      "Color": "#1E2941"
+    },
+    "e1352def-d92b-5719-a969-18a6c429f1d1": {
+      "ID": 256,
+      "Name": "Window | 139",
+      "Color": "#FFBE59"
+    },
+    "94560acf-88c1-5254-b65c-cbb7e1aaaeb1": {
+      "ID": 257,
+      "Name": "Masonry | 140",
+      "Color": "#4C3C62"
+    },
+    "f5cebdcd-a68c-564a-8127-8aeaddc08602": {
+      "ID": 258,
+      "Name": "Masonry | 141",
+      "Color": "#4C3C62"
+    },
+    "8dc1b615-9f3e-5939-86b7-03e283c8724f": {
+      "ID": 259,
+      "Name": "Masonry | 142",
+      "Color": "#1E2941"
+    },
+    "00672ecc-4c30-5c86-9a65-5f3f337883db": {
+      "ID": 260,
+      "Name": "Masonry | 143",
+      "Color": "#20405A"
+    },
+    "9213fa04-b004-5b26-95c0-6fa5f82d2db3": {
+      "ID": 261,
+      "Name": "Masonry | 144",
+      "Color": "#1E2941"
+    },
+    "0397456a-ac89-59be-8e28-bd0f52f2d2be": {
+      "ID": 262,
+      "Name": "Masonry | 145",
+      "Color": "#20405A"
+    },
+    "a04240b0-ff81-55af-ba99-7512fd0e32dc": {
+      "ID": 263,
+      "Name": "Masonry | 146",
+      "Color": "#1E2941"
+    },
+    "e9fecd0d-26c6-54f1-a49a-e73e6426baca": {
+      "ID": 264,
+      "Name": "Masonry | 147",
+      "Color": "#4C3C62"
+    },
+    "f44182fe-4a5d-570a-b19c-632154becf1f": {
+      "ID": 265,
+      "Name": "Masonry | 148",
+      "Color": "#1E2941"
+    },
+    "b68ba6dd-7332-51db-97fe-0a005fbb570e": {
+      "ID": 266,
+      "Name": "Masonry | 149",
+      "Color": "#1E2941"
+    },
+    "da0d087f-4f1f-5b35-9585-30c956e8963c": {
+      "ID": 267,
+      "Name": "Window | 150",
+      "Color": "#68D4BD"
+    },
+    "3abac1a0-cfa2-5c0c-b065-6e119af89792": {
+      "ID": 268,
+      "Name": "Masonry | 151",
+      "Color": "#20405A"
+    },
+    "ed2c9070-2001-50e4-81c7-36b359a3a5e8": {
+      "ID": 269,
+      "Name": "Masonry | 152",
+      "Color": "#1E2941"
+    },
+    "f3141588-839b-5613-add1-f3bac2c3bfcb": {
+      "ID": 270,
+      "Name": "Masonry | 153",
+      "Color": "#1E2941"
+    },
+    "8ff0fc10-1d48-50c6-af3a-c30099385400": {
+      "ID": 271,
+      "Name": "Masonry | 154",
+      "Color": "#20405A"
+    },
+    "b1fe2fe1-0692-5c8f-8038-7f25d35ee3f6": {
+      "ID": 272,
+      "Name": "Masonry | 155",
+      "Color": "#4C3C62"
+    },
+    "ae4422bd-e7c4-5088-a22e-026282f44e67": {
+      "ID": 273,
+      "Name": "Masonry | 156",
+      "Color": "#1E2941"
+    },
+    "c82bf4e6-4f38-56dd-bf9b-5f000d65ecb7": {
+      "ID": 274,
+      "Name": "Window | 157",
+      "Color": "#68D4BD"
+    },
+    "f7c96675-29f6-54bb-9d7a-7acc633385d0": {
+      "ID": 275,
+      "Name": "Masonry | 158",
+      "Color": "#20405A"
+    },
+    "218409ce-afde-5304-8d69-016666ba5510": {
+      "ID": 276,
+      "Name": "Masonry | 159",
+      "Color": "#1E2941"
+    },
+    "15dd14b6-30e1-57a7-abdc-51aa02626d2c": {
+      "ID": 277,
+      "Name": "Masonry | 160",
+      "Color": "#1E2941"
+    },
+    "2438c1c1-5a5f-510e-b298-2b1ec18f8cef": {
+      "ID": 278,
+      "Name": "Masonry | 161",
+      "Color": "#20405A"
+    },
+    "54010dde-c81e-5571-b46a-35a97df2cfeb": {
+      "ID": 279,
+      "Name": "Masonry | 162",
+      "Color": "#4C3C62"
+    },
+    "c868c6f6-3c21-5870-b2f8-b86eed617418": {
+      "ID": 280,
+      "Name": "Masonry | 163",
+      "Color": "#4C3C62"
+    },
+    "ca61711e-93dc-5b82-801a-fadddf3fd06d": {
+      "ID": 281,
+      "Name": "Masonry | 164",
+      "Color": "#1E2941"
+    },
+    "3c2a0c62-8251-5af4-8a0f-38d3ca5ad2df": {
+      "ID": 282,
+      "Name": "Window | 165",
+      "Color": "#FFBE59"
+    },
+    "202314fe-3a56-50d4-9a60-c00f0575c3ba": {
+      "ID": 283,
+      "Name": "Masonry | 166",
+      "Color": "#4C3C62"
+    },
+    "9e8c7c33-8213-5e30-b5ed-27c219b93c69": {
+      "ID": 284,
+      "Name": "Masonry | 167",
+      "Color": "#1E2941"
+    },
+    "95f7d071-58d0-5b72-931a-a234fe889120": {
+      "ID": 285,
+      "Name": "Window | 168",
+      "Color": "#68D4BD"
+    },
+    "c7860652-384f-50e2-af02-5428a682eb27": {
+      "ID": 286,
+      "Name": "Masonry | 169",
+      "Color": "#20405A"
+    },
+    "ae89d0a6-748f-5187-9dac-6135e6332ea2": {
+      "ID": 287,
+      "Name": "Masonry | 170",
+      "Color": "#1E2941"
+    },
+    "a41cfffc-4dd7-5adf-970d-730dd7473972": {
+      "ID": 288,
+      "Name": "Window | 171",
+      "Color": "#FFBE59"
+    },
+    "ba520778-214f-57af-9c4b-622c36265aad": {
+      "ID": 289,
+      "Name": "Masonry | 172",
+      "Color": "#4C3C62"
+    },
+    "7020a3a0-7ed9-59c3-99ac-99994468a241": {
+      "ID": 290,
+      "Name": "Masonry | 173",
+      "Color": "#4C3C62"
+    },
+    "2a6b8196-82c3-5760-8bb8-351a28314ebc": {
+      "ID": 291,
+      "Name": "Masonry | 174",
+      "Color": "#1E2941"
+    },
+    "c9d88243-aa48-541b-b59d-6911e3584d8a": {
+      "ID": 292,
+      "Name": "Masonry | 175",
+      "Color": "#20405A"
+    },
+    "b722d706-95ec-580d-a32a-2c2382811e6d": {
+      "ID": 293,
+      "Name": "Masonry | 176",
+      "Color": "#1E2941"
+    },
+    "e7db9011-b747-57eb-8167-b4eec90a96ad": {
+      "ID": 294,
+      "Name": "Masonry | 177",
+      "Color": "#20405A"
+    },
+    "7c9cf5d9-cf3b-5105-bafd-8f367ed18c6a": {
+      "ID": 295,
+      "Name": "Masonry | 178",
+      "Color": "#1E2941"
+    },
+    "c53d7da5-7c15-55b3-8f5f-629d5ee872fd": {
+      "ID": 296,
+      "Name": "Masonry | 179",
+      "Color": "#20405A"
+    },
+    "e9a3c39f-3860-504f-819b-00dbb7ba4aa3": {
+      "ID": 297,
+      "Name": "Masonry | 180",
+      "Color": "#1E2941"
+    },
+    "7f579571-abcc-5ed8-be87-271f597aed6e": {
+      "ID": 298,
+      "Name": "Masonry | 181",
+      "Color": "#20405A"
+    },
+    "c7fcd9cf-2876-5aba-abcc-1063f0f7281e": {
+      "ID": 299,
+      "Name": "Masonry | 182",
+      "Color": "#1E2941"
+    },
+    "cf7c608f-a0ad-52dd-a81f-43f3e0d3b39b": {
+      "ID": 300,
+      "Name": "Masonry | 183",
+      "Color": "#1E2941"
+    },
+    "56852271-a196-53aa-945e-af3971f07ad7": {
+      "ID": 301,
+      "Name": "Masonry | 184",
+      "Color": "#1E2941"
+    },
+    "6c8b0a51-1eb1-55ca-a512-3ef1b5b38eaf": {
+      "ID": 302,
+      "Name": "Masonry | 185",
+      "Color": "#4C3C62"
+    },
+    "4a854515-22fc-5312-acfc-4667ad1355cc": {
+      "ID": 303,
+      "Name": "Masonry | 186",
+      "Color": "#4C3C62"
+    },
+    "77fb85f7-6e9c-5f78-9df3-9acb7c34f3f2": {
+      "ID": 304,
+      "Name": "Masonry | 187",
+      "Color": "#1E2941"
+    },
+    "3a002a2d-8291-5de3-ab20-9898015197da": {
+      "ID": 305,
+      "Name": "Masonry | 188",
+      "Color": "#4C3C62"
+    },
+    "9ee2325c-718a-545e-97dd-f0c1c6ac85ef": {
+      "ID": 306,
+      "Name": "Masonry | 189",
+      "Color": "#1E2941"
+    },
+    "b8dc1e54-d8d9-50d7-bb46-4ff3722f760b": {
+      "ID": 307,
+      "Name": "Masonry | 190",
+      "Color": "#4C3C62"
+    },
+    "b9e8ecab-0327-5969-87f6-34d25fa1d649": {
+      "ID": 308,
+      "Name": "Masonry | 191",
+      "Color": "#1E2941"
+    },
+    "8a0bf865-468b-5ea5-a7ac-ca08a09f3d9f": {
+      "ID": 309,
+      "Name": "Masonry | 192",
+      "Color": "#4C3C62"
+    },
+    "98e0c9de-0a52-59d6-a876-0710ef33e0de": {
+      "ID": 310,
+      "Name": "Masonry | 193",
+      "Color": "#1E2941"
+    },
+    "15b96b89-a775-5121-9007-24da9eb6eebd": {
+      "ID": 311,
+      "Name": "Masonry | 194",
+      "Color": "#1E2941"
+    },
+    "1cb9b3ad-6e56-5c7f-bdf9-4b3191ea4731": {
+      "ID": 312,
+      "Name": "Masonry | 195",
+      "Color": "#683E50"
+    },
+    "65a29fe5-4f76-599f-9c8d-ed0533a914c4": {
+      "ID": 313,
+      "Name": "Masonry | 196",
+      "Color": "#1E2941"
+    },
+    "f2ffac43-d3c7-51b2-93bf-b2ce8d6d55ba": {
+      "ID": 314,
+      "Name": "Masonry | 197",
+      "Color": "#683E50"
+    },
+    "144845a4-1666-580e-8827-53fab020c1b0": {
+      "ID": 315,
+      "Name": "Masonry | 198",
+      "Color": "#683E50"
+    },
+    "b90744c2-6067-5283-9ccb-d5148f5a79eb": {
+      "ID": 316,
+      "Name": "Window | 199",
+      "Color": "#FFBE59"
+    },
+    "0603d14d-e6a5-5e74-a7d9-8640ece1c11f": {
+      "ID": 317,
+      "Name": "Masonry | 200",
+      "Color": "#683E50"
+    },
+    "7c913a6d-5036-52de-978b-05d3c28bb6c7": {
+      "ID": 318,
+      "Name": "Window | 201",
+      "Color": "#FFBE59"
+    },
+    "6996b525-b741-59f0-bbe8-6bf4e2de317d": {
+      "ID": 319,
+      "Name": "Masonry | 202",
+      "Color": "#683E50"
+    },
+    "2d79e829-f5af-577b-96a4-bb847e2c06c4": {
+      "ID": 320,
+      "Name": "Masonry | 203",
+      "Color": "#683E50"
+    },
+    "959f9c02-c82a-5102-9320-353d2222e8f8": {
+      "ID": 321,
+      "Name": "Masonry | 204",
+      "Color": "#1E2941"
+    },
+    "fde07ab8-4deb-5d27-8849-64240fe10986": {
+      "ID": 322,
+      "Name": "Masonry | 205",
+      "Color": "#683E50"
+    },
+    "9de2e30a-e728-5348-bbae-2fecabc6a183": {
+      "ID": 323,
+      "Name": "Masonry | 206",
+      "Color": "#1E2941"
+    },
+    "ea201aee-d331-5270-b4c3-b4c65984dd4b": {
+      "ID": 324,
+      "Name": "Masonry | 207",
+      "Color": "#683E50"
+    },
+    "7d7dfa7a-43af-5823-9385-7c6b401eb213": {
+      "ID": 325,
+      "Name": "Masonry | 208",
+      "Color": "#1E2941"
+    },
+    "fb5ec107-9552-5ba1-ba3f-e44821cc7b24": {
+      "ID": 326,
+      "Name": "Masonry | 209",
+      "Color": "#683E50"
+    },
+    "f1f2e246-4ae7-5568-80d3-f1113193ebf2": {
+      "ID": 327,
+      "Name": "Masonry | 210",
+      "Color": "#1E2941"
+    },
+    "a2a0e4ad-6089-5cb4-808f-3dd680d13198": {
+      "ID": 328,
+      "Name": "Masonry | 211",
+      "Color": "#683E50"
+    },
+    "2454b0f0-e23b-5ce4-bfa8-47b2f72ef716": {
+      "ID": 329,
+      "Name": "Masonry | 212",
+      "Color": "#1E2941"
+    },
+    "0e8fa8d6-b574-556c-a438-013e9da00201": {
+      "ID": 330,
+      "Name": "Masonry | 213",
+      "Color": "#683E50"
+    },
+    "35068954-7d30-582f-bfca-524c770ffb1a": {
+      "ID": 331,
+      "Name": "Masonry | 214",
+      "Color": "#683E50"
+    },
+    "d04b43d6-bdf8-54e8-a948-eb745cc0feb0": {
+      "ID": 332,
+      "Name": "Masonry | 215",
+      "Color": "#1E2941"
+    },
+    "c9dab06b-ddac-5608-ab41-d6c0348b3b26": {
+      "ID": 333,
+      "Name": "Masonry | 216",
+      "Color": "#1E2941"
+    },
+    "c2cb3c35-6779-558c-912e-706035fd7802": {
+      "ID": 334,
+      "Name": "Masonry | 217",
+      "Color": "#683E50"
+    },
+    "e63b5c1d-395e-5dbd-ab03-ba8f250f069e": {
+      "ID": 335,
+      "Name": "Window | 218",
+      "Color": "#FFBE59"
+    },
+    "70326781-1eac-5e7c-9b99-84414bf6c33e": {
+      "ID": 336,
+      "Name": "Masonry | 219",
+      "Color": "#683E50"
+    },
+    "f7286ebb-e72f-5b75-8c45-b225c4504cb0": {
+      "ID": 337,
+      "Name": "Masonry | 220",
+      "Color": "#1E2941"
+    },
+    "a20dd593-38e9-5cc0-95b2-c5823d354568": {
+      "ID": 338,
+      "Name": "Window | 221",
+      "Color": "#FFBE59"
+    },
+    "ef84acd7-a581-5cb8-b23b-e9ac02cb283c": {
+      "ID": 339,
+      "Name": "Masonry | 222",
+      "Color": "#683E50"
+    },
+    "6464c90d-7b6e-54c3-a837-42a9251c4d1a": {
+      "ID": 340,
+      "Name": "Masonry | 223",
+      "Color": "#1E2941"
+    },
+    "4c3c9906-7414-5b3a-9403-6aebf2618667": {
+      "ID": 341,
+      "Name": "Masonry | 224",
+      "Color": "#344960"
+    },
+    "55575090-d340-533f-9ccd-5a844c2dc4a1": {
+      "ID": 342,
+      "Name": "Masonry | 225",
+      "Color": "#D9512C"
+    },
+    "0f183376-b083-5e35-aa20-44622ecadce1": {
+      "ID": 343,
+      "Name": "Masonry | 226",
+      "Color": "#344960"
+    },
+    "e7127b3d-7848-5828-9fb6-c6a8fa1f99f6": {
+      "ID": 344,
+      "Name": "Masonry | 227",
+      "Color": "#344960"
+    },
+    "6cefb0f0-28b4-50e2-bfd7-18130dcca1c1": {
+      "ID": 345,
+      "Name": "Masonry | 228",
+      "Color": "#344960"
+    },
+    "16545844-a1bc-587a-bc68-92a32f08ea2f": {
+      "ID": 346,
+      "Name": "Masonry | 229",
+      "Color": "#344960"
+    },
+    "b0ab3ab6-f6d9-5f12-af76-002447a70b26": {
+      "ID": 347,
+      "Name": "Window | 230",
+      "Color": "#FFBE59"
+    },
+    "24c70c53-c14c-5f5b-a41f-3d660bfe7ab0": {
+      "ID": 348,
+      "Name": "Window | 231",
+      "Color": "#FFBE59"
+    },
+    "90bfd2c1-f21b-52c5-8b16-e5496236e7cd": {
+      "ID": 349,
+      "Name": "Masonry | 232",
+      "Color": "#1E2941"
+    },
+    "335b188d-adb8-5bae-9aff-1c5955777e48": {
+      "ID": 350,
+      "Name": "Masonry | 233",
+      "Color": "#D9512C"
+    },
+    "490d6c00-4975-566c-9871-c0681fdd9c84": {
+      "ID": 351,
+      "Name": "Window | 234",
+      "Color": "#FFBE59"
+    },
+    "823205fb-736e-5ab9-bfc6-02cfc3a26c38": {
+      "ID": 352,
+      "Name": "Masonry | 235",
+      "Color": "#344960"
+    },
+    "a17335b1-069b-51c7-b7ca-52604e10ae7b": {
+      "ID": 353,
+      "Name": "Masonry | 236",
+      "Color": "#D9512C"
+    },
+    "40541c81-28cf-52da-ab51-2eaf674ea4a1": {
+      "ID": 354,
+      "Name": "Masonry | 237",
+      "Color": "#D9512C"
+    },
+    "ea3f46ce-4387-5dd9-baa4-07b1b6e0de44": {
+      "ID": 355,
+      "Name": "Window | 238",
+      "Color": "#FFBE59"
+    },
+    "21069da9-3fb6-52b4-8e3f-051355d4f206": {
+      "ID": 356,
+      "Name": "Masonry | 239",
+      "Color": "#FFE3A1"
+    },
+    "2c86648f-e4bb-5039-99ec-c44ca7140eb4": {
+      "ID": 357,
+      "Name": "Masonry | 240",
+      "Color": "#D9512C"
+    },
+    "49c5ff4f-b867-5b32-a71e-ea5579166b70": {
+      "ID": 358,
+      "Name": "Window | 241",
+      "Color": "#FFBE59"
+    },
+    "c600a30f-371f-5bb8-b63f-d54560f36b5b": {
+      "ID": 359,
+      "Name": "Masonry | 242",
+      "Color": "#344960"
+    },
+    "edffb15b-e6c7-5e9c-b8b2-60347183a2af": {
+      "ID": 360,
+      "Name": "Masonry | 243",
+      "Color": "#344960"
+    },
+    "9c50d282-7197-5610-90aa-f41c7728b0de": {
+      "ID": 361,
+      "Name": "Masonry | 244",
+      "Color": "#D9512C"
+    },
+    "7b526b4e-7a99-520f-b589-0761dd18dcf5": {
+      "ID": 362,
+      "Name": "Masonry | 245",
+      "Color": "#344960"
+    },
+    "1c621ce6-5cf8-5633-9c87-cb75c07933d7": {
+      "ID": 363,
+      "Name": "Masonry | 246",
+      "Color": "#344960"
+    }
+  }
+}

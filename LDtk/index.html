@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>The Last Beacon · LDtk playtest</title>
+    <link rel="stylesheet" href="../Display/Style/Viewport.css">
+    <link rel="stylesheet" href="../Display/Style/World.css">
+    <link rel="stylesheet" href="../Display/Style/Platforms.css">
+    <link rel="stylesheet" href="../Display/Style/Character.css">
+    <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+    <div class="Viewport">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="World">
+            <div class="Level_Geometry"></div>
+            <div class="Emo_Character" data-hitbox-top="39" data-hitbox-bottom="26"
+                data-hitbox-left="73" data-hitbox-right="81">
+                <img class="EmoIdle" src="../Assets/Character_Sprites/Emo_idle.gif" alt="Emo">
+            </div>
+        </div>
+    </div>
+    <nav aria-label="Playtest controls">
+        <header>
+            <span>KH &nbsp;/&nbsp; LDTK</span>
+            <strong id="title">Loading map…</strong>
+            <select id="levels" aria-label="Select level" hidden></select>
+        </header>
+        <div class="tools">
+            <button id="map" aria-expanded="false" aria-controls="drawer">Map</button>
+            <button id="restart">Spawn</button>
+            <button id="hit" aria-pressed="false">Collisions</button>
+            <button id="motion" aria-pressed="false">Motion</button>
+            <button id="reload">Reload</button>
+            <button id="download" disabled>Export KH JSON</button>
+        </div>
+    </nav>
+    <section id="drawer" hidden>
+        <canvas id="small" aria-label="Map overview. Select a platform to start there."></canvas>
+        <p>Click near a platform to test from there. Your saved spawn stays in place.</p>
+    </section>
+    <footer>
+        <span><b>A / D</b> Move &nbsp; <b>Space</b> Jump &nbsp; <b>Shift</b> Run</span>
+        <output id="details"></output>
+    </footer>
+    <a id="Back_To_Editor" href="../Editor/Editor.html" hidden>KH editor</a>
+    <p id="Game_Error" role="alert" hidden></p>
+    <script defer src="../Controller/Character.js"></script>
+    <script defer src="../Controller/Keyboard.js"></script>
+    <script defer src="../Controller/Movment.js"></script>
+    <script defer src="../Controller/Collision.js"></script>
+    <script defer src="../Controller/Physics.js"></script>
+    <script defer src="../Controller/Camera.js"></script>
+    <script defer src="./bridge.js"></script>
+    <script defer src="./preview.js"></script>
+    <script defer src="../Data/script.js"></script>
+</body>
+</html>

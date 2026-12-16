@@ -13,6 +13,8 @@
 
     /* Rendering Layer */
     z-index: 2;
+
+    user-select: none;
 }
 
 
