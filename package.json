@@ -1,27 +1,40 @@
 {
-  "dependencies": {
-    "vite": "^8.4.4"
-  },
-  "name": "game_project_kh",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "start": "vite --open /Data/index.html",
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/DanBanan02/Game_Project_KH.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "module",
-  "bugs": {
-    "url": "https://github.com/DanBanan02/Game_Project_KH/issues"
-  },
-  "homepage": "https://github.com/DanBanan02/Game_Project_KH#readme"
+    "dependencies": {
+        "vite": "^8.4.4"
+    },
+
+    "name": "game_project_kh",
+
+    "version": "1.0.0",
+
+    "description": "",
+
+    "main": "index.js",
+
+    "scripts": {
+        "start": "vite --open /Data/index.html",
+        "editor": "vite --open /Editor/Editor.html",
+        "dev": "vite",
+        "build": "vite build",
+        "preview": "vite preview"
+    },
+
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DanBanan02/Game_Project_KH.git"
+    },
+
+    "keywords": [],
+
+    "author": "",
+
+    "license": "ISC",
+
+    "type": "module",
+
+    "bugs": {
+        "url": "https://github.com/DanBanan02/Game_Project_KH/issues"
+    },
+
+    "homepage": "https://github.com/DanBanan02/Game_Project_KH#readme"
 }

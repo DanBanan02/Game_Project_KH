@@ -1,0 +1,57 @@
+{
+    "Name": "Level_01",
+    "Version": 1,
+
+    "World": {
+        "Width": 3008,
+        "Height": 1280,
+        "Grid_Size": 32,
+        "Background": "#BBDDE1"
+    },
+
+    "Player_Spawn": {
+        "X": 448,
+        "Y": 1184
+    },
+
+    "Objects": [
+        {
+            "ID": 1,
+            "Name": "Ground",
+            "Type": "Solid",
+            "X": 0,
+            "Y": 1184,
+            "Width": 3008,
+            "Height": 96,
+            "Color": "#659744"
+        },
+        {
+            "ID": 2,
+            "Name": "Platform_01",
+            "Type": "Solid",
+            "X": 640,
+            "Y": 1088,
+            "Width": 256,
+            "Height": 32,
+            "Color": "#79563D"
+        },
+        {
+            "ID": 3,
+            "Name": "Platform_02",
+            "Type": "OneWay",
+            "X": 960,
+            "Y": 992,
+            "Width": 224,
+            "Height": 32,
+            "Color": "#7952B3"
+        }
+    ],
+
+    "Enemies": [],
+
+    "Items": [],
+
+    "Decorations": [],
+
+    "Triggers": []
+}

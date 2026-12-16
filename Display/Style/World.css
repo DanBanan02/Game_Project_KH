@@ -1,53 +1,25 @@
 /* Game World */
 .World
 {
-    position: relative;
-
-    width: 3000px;
-    height: 1240px;
-
-    transform-origin: top left;
-    will-change: transform;
-}
-
-/* Ground Container */
-.Ground
-{
     position: absolute;
 
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-    height: 80px;
-
-    background-color: var(--ground-color);
-}
-
-/* Ground Collision Surface */
-.GroundGrass
-{
-    position: absolute;
-
+    /* World Origin */
     top: 0;
     left: 0;
 
-    width: 100%;
-    height: 20px;
+    /* Camera Rendering */
+    transform-origin: top left;
 
-    background-color: #659744;
+    will-change: transform;
 }
 
-/* Ground Dirt Layer */
-.GroundDirt
+
+/* Generated Level Geometry */
+.Level_Geometry
 {
     position: absolute;
 
-    top: 20px;
-    left: 0;
+    inset: 0;
 
-    width: 100%;
-    height: 60px;
-
-    background-color: #654532;
+    pointer-events: none;
 }
