@@ -1,28 +1,28 @@
-.EmoIdle {
-
-    /* Position the character ( Default: center ) */
+/* Character Container */
+.Emo_Character
+{
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
 
-    /* characcter size */
+    /* Starting Position */
+    top: 0;
+    left: 0;
+
+    /* Character Dimensions */
     width: 225px;
     height: 275px;
-    
-    
+
+    /* Rendering Layer */
+    z-index: 2;
 }
 
-.Emo_Character {
-    position: absolute;
-}
 
-.EmoIdle {
+/* Character Sprite */
+.EmoIdle
+{
     display: block;
-}
 
-#block {
-    width: 75px;
-    height: 300px;
-}
+    width: 100%;
+    height: 100%;
 
+    pointer-events: none;
+}

@@ -1,6 +1,65 @@
+/* Browser Layout */
+html,
+body
+{
+    margin: 0;
+
+    /* Disable Browser Scrolling */
+    overflow: hidden;
+
+    font-family: system-ui, sans-serif;
+}
+
+
 /* Game Viewport */
 .Viewport
 {
-    position: relative;
+    position: fixed;
+
+    inset: 0;
+
     overflow: hidden;
+}
+
+
+/* Editor Return Button and Error Message */
+#Back_To_Editor,
+#Game_Error
+{
+    position: fixed;
+
+    left: 16px;
+    top: 16px;
+
+    z-index: 100;
+
+    margin: 0;
+
+    padding: 12px 16px;
+
+    border-radius: 8px;
+
+    background: #1d2431;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+/* Editor Return Button Hover */
+#Back_To_Editor:hover
+{
+    background: #344259;
+}
+
+
+/* Game Error Message */
+#Game_Error
+{
+    top: 76px;
+
+    background: #7e2432;
 }

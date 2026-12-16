@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>KH Level Editor</title>
+
+    <!-- Editor Style -->
+    <link rel="stylesheet" href="./Editor.css">
+
+</head>
+
+<body>
+
+    <!-- Editor Header -->
+    <header>
+
+        <!-- Editor Title -->
+        <h1>
+            <span class="logo" aria-hidden="true"></span>
+            KH Level Editor
+        </h1>
+
+        <!-- File Controls -->
+        <div class="actions">
+
+            <input type="file"
+                   id="Load"
+                   accept=".json,application/json"
+                   hidden>
+
+            <button id="Open">
+                Open JSON
+            </button>
+
+            <button id="Save" disabled>
+                Export JSON
+            </button>
+
+            <button id="Play" disabled>
+                Play
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Editor Workspace -->
+    <main>
+
+        <!-- Left Toolbar -->
+        <aside>
+
+            <h2>Tools</h2>
+
+            <div class="tools">
+
+                <!-- Solid Brush -->
+                <button data-tool="Solid"
+                        aria-pressed="true">
+
+                    <i class="solid"></i>
+                    Solid
+                    <kbd>1</kbd>
+
+                </button>
+
+                <!-- One-Way Brush -->
+                <button data-tool="OneWay"
+                        aria-pressed="false">
+
+                    <i class="ledge"></i>
+                    One-way
+                    <kbd>2</kbd>
+
+                </button>
+
+                <!-- Player Spawn -->
+                <button data-tool="Spawn"
+                        aria-pressed="false">
+
+                    <i class="flag"></i>
+                    Spawn
+                    <kbd>3</kbd>
+
+                </button>
+
+                <!-- Eraser -->
+                <button data-tool="Erase"
+                        aria-pressed="false">
+
+                    <i class="erase"></i>
+                    Eraser
+                    <kbd>4</kbd>
+
+                </button>
+
+            </div>
+
+
+            <!-- Selected Tool Description -->
+            <p id="Hint">
+                Drag to paint solid ground or walls.
+            </p>
+
+
+            <!-- Map Information -->
+            <section>
+
+                <h2>Map</h2>
+
+                <dl>
+
+                    <dt>Size</dt>
+                    <dd id="Dimensions">—</dd>
+
+                    <dt>Grid</dt>
+                    <dd id="Grid_Size">—</dd>
+
+                    <dt>Spawn</dt>
+                    <dd id="Spawn">—</dd>
+
+                </dl>
+
+                <!-- Toggle Grid -->
+                <label>
+
+                    <input type="checkbox"
+                           id="Grid"
+                           checked>
+
+                    Show grid
+
+                </label>
+
+            </section>
+
+        </aside>
+
+
+        <!-- Main Editing Area -->
+        <article>
+
+            <!-- Map Controls -->
+            <nav aria-label="Map controls">
+
+                <strong id="Name">
+                    Opening level…
+                </strong>
+
+                <!-- History Controls -->
+                <button id="Undo"
+                        title="Undo (Ctrl+Z)"
+                        disabled>
+                    ↶ Undo
+                </button>
+
+                <button id="Redo"
+                        title="Redo (Ctrl+Y)"
+                        disabled>
+                    ↷ Redo
+                </button>
+
+
+                <!-- Zoom Controls -->
+                <div class="zoom">
+
+                    <button id="Out"
+                            aria-label="Zoom out">
+                        −
+                    </button>
+
+                    <output id="Percent">
+                        100%
+                    </output>
+
+                    <button id="In"
+                            aria-label="Zoom in">
+                        +
+                    </button>
+
+                </div>
+
+
+                <!-- Locate Player -->
+                <button id="Center"
+                        title="Center view on player spawn">
+
+                    Find spawn
+
+                </button>
+
+            </nav>
+
+
+            <!-- Level Canvas -->
+            <div id="Workspace"
+                 tabindex="0"
+                 aria-label="Level workspace">
+
+                <div id="Surface">
+
+                    <canvas id="EditorCanvas"
+                            aria-label="Level map">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+
+            <!-- Editor Status -->
+            <footer>
+
+                <span id="Status" role="status">
+                    Loading level…
+                </span>
+
+                <output id="Coordinates"></output>
+
+            </footer>
+
+        </article>
+
+    </main>
+
+
+    <!-- Editor Script -->
+    <script type="module" src="./Editor.js"></script>
+
+</body>
+
+</html>
