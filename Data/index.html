@@ -4,21 +4,81 @@
 <head>
 
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>KH Level Editor</title>
+    <title>KH Platformer</title>
 
-    <!-- Open Level Editor -->
-    <meta http-equiv="refresh"
-          content="0; url=./Editor/Editor.html">
+    <!-- Game Styles -->
+    <link rel="stylesheet" href="../Display/Style/Viewport.css">
+    <link rel="stylesheet" href="../Display/Style/World.css">
+    <link rel="stylesheet" href="../Display/Style/Platforms.css">
+    <link rel="stylesheet" href="../Display/Style/Character.css">
+    <link rel="stylesheet" href="../Display/Style/Vial_meter.css">
 
 </head>
 
 <body>
 
-    <!-- Manual Editor Link -->
-    <a href="./Editor/Editor.html">
-        Open KH Level Editor
+    <!-- Game Viewport -->
+    <div class="Viewport">
+
+        <!-- Vial Meter Interface -->
+        <div class="Vial_meter">
+
+            <div id="Blood_liquid"></div>
+            <div id="Void_liquid"></div>
+            <div id="Vial_meter"></div>
+            <div id="Wax_meter"></div>
+
+        </div>
+
+        <!-- Game World -->
+        <div class="World">
+
+            <!-- Platforms and Ground -->
+            <div class="Level_Geometry"></div>
+
+            <!-- Character -->
+            <div class="Emo_Character"
+                 data-hitbox-top="39"
+                 data-hitbox-bottom="26"
+                 data-hitbox-left="73"
+                 data-hitbox-right="81">
+
+                <img class="EmoIdle"
+                     src="../Assets/Character_Sprites/Emo_idle.gif"
+                     alt="Emo">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Return to Level Editor -->
+    <a id="Back_To_Editor"
+       href="../Editor/Editor.html?resume=true"
+       hidden>
+        Back to editor
     </a>
+
+    <!-- Display Game Errors -->
+    <p id="Game_Error" role="alert" hidden></p>
+
+    <!-- Game Controllers -->
+    <script defer src="../Controller/Character.js"></script>
+    <script defer src="../Controller/Keyboard.js"></script>
+    <script defer src="../Controller/Movment.js"></script>
+    <script defer src="../Controller/Collision.js"></script>
+    <script defer src="../Controller/Physics.js"></script>
+    <script defer src="../Controller/Camera.js"></script>
+    <script defer src="../Controller/Level.js"></script>
+
+    <!-- Game Logic -->
+    <script defer src="./game_logic.js"></script>
+
+    <!-- Main Game Loop -->
+    <script defer src="./script.js"></script>
 
 </body>
 

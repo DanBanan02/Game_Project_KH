@@ -1,5 +1,3 @@
-
-using System.ComponentModel.Design;
 using VialTimerAPI.Models;
 
 namespace VialTimerAPI.Services;
@@ -100,6 +98,8 @@ public class GameSessionService
         lock (_sessionLock)
         {
             if (_activeSession == null)
+                return false;
+            if (!Enum.IsDefined(targetPlane))
                 return false;
 
             if (_activeSession.Status != GameStatus.Running)

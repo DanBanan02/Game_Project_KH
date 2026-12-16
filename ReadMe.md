@@ -1,9 +1,11 @@
 
 #INSTALL
 
-"https://nodejs.org/en/download"
+Page:  "https://nodejs.org/en/download"
+Cmd:   "npm install vite@latest"
 
 HOW TO LAUNCH THE GAME:
 
 1. Use spesific "Command Prompt" in order to launch the game.
-2. To launch the game, write this in console: "npm start"dir 
+2. Launch Game = "npm run game"
+3. Launch Editor = "npm run editor"
