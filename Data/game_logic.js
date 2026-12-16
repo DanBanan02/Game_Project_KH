@@ -1,5 +1,7 @@
 function syntaxProgress () {
 
+let syntaxCompleted = true;
+
     if (syntaxCompleted === 3) {
   console.log("Player has completed all three tasks");
     } else (syntaxCompleted < 3)
