@@ -1,0 +1,26 @@
+:root {color-scheme:dark; color:#fff8e9; background:#191523; font:14px system-ui,sans-serif;}
+[hidden] {display:none !important}
+* {box-sizing:border-box}
+#scene {position:absolute;inset:0;width:100%;height:100%}
+.Level_Geometry > div {background:transparent;opacity:0}
+.show-hits .Level_Geometry > .Collider {opacity:1; background:#42eac72b; border:1px solid #61ffe7}
+.show-hits .Level_Geometry > .OneWay {opacity:1; background:#ed9f383d; border-top:3px solid #ffb552; border-bottom:1px dashed #ffba60}
+.show-hits .Emo_Character::after {content:"";position:absolute;inset:39px 81px 26px 73px;border:1px dashed #fff;box-shadow:0 0 0 1px #101018}
+nav,footer,#drawer {position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:4}
+nav {top:0;flex-wrap:wrap;background:linear-gradient(180deg,#110f1dfc,#141120d6 70%,#14112000);padding:14px 22px 28px;}
+header,.tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header>span {font:600 11px system-ui;letter-spacing:1.8px;color:#ecc285;margin-right:8px}
+header strong {font:600 22px Georgia,serif;text-shadow:0 1px 4px #0b091a}
+button,select {font:600 13px system-ui; color:#fbf4eb; border-radius:5px;border:1px solid #85756899;padding:8px 12px;background:#201c2bec;cursor:pointer}
+button[aria-pressed=true],button[aria-expanded=true] {border-color:#76dac5;color:#aaffe8;background:#153a39}
+button:hover,select:hover {border-color:#f9ce84;color:#f9ce84}
+button:focus-visible {outline:2px solid #f6c585;outline-offset:3px}
+#download {color:#191322;background:#f4c788;border-color:#f4c788}
+#download:disabled {opacity:.5}
+#drawer {top:78px;max-width:1200px;width:92vw;margin:auto;display:block;background:#1a1624;padding:14px;border:1px solid #b09670;border-radius:6px;box-shadow:0 12px 30px #08060988}
+#drawer p {margin:8px 0 0;color:#e8dccb;font-size:13px}
+#small {display:block;width:100%;max-height:56vh;cursor:crosshair}
+footer {bottom:0;background:linear-gradient(0deg,#100d1df2,transparent);color:#ede0d1;font-size:13px;padding:28px 22px 14px;pointer-events:none;text-shadow:0 1px 3px #030308}
+footer b {color:#ffd194}
+output {font:12px ui-monospace,monospace}
+@media(max-width:900px){nav{gap:8px;padding:10px 12px 22px}button,select{padding:6px 8px}#drawer{top:118px}footer{padding:20px 12px 10px}output{display:none}}
