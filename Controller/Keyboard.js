@@ -48,6 +48,12 @@ document.addEventListener("keydown", (Event) => {
 
             break;
 
+            /* Running */
+            case "ShiftLeft":
+            case "ShiftRight":
+                console.log(Event.code + " | Run key held");
+                break;
+
         /* Unassigned Keys */
         default:
             console.log(Event.code + " | Unassigned Key");

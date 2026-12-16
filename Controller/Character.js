@@ -15,7 +15,7 @@ const Player = {
     /* Physics */
     Velocity_Y: 0,
     Gravity: 1800,
-    Jump_Force: 720,
+    Jump_Force: 840,
 
     /* Character State */
     Grounded: false

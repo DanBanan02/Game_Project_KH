@@ -1,11 +1,62 @@
-@GameTimeAPI_HostAddress = http://localhost:5089
 
-GET {{GameTimeAPI_HostAddress}}/openapi/v1.json
+@VialTimerAPI_HostAddress = http://localhost:5089
+
+### Get OpenAPI specification
+GET {{VialTimerAPI_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ###
 
-GET {{GameTimeAPI_HostAddress}}/weatherforecast/
+### Create session
+POST {{VialTimerAPI_HostAddress}}/api/session
+
+###
+
+### Get session
+GET {{VialTimerAPI_HostAddress}}/api/session
 Accept: application/json
 
 ###
+
+### Pause manually
+POST {{VialTimerAPI_HostAddress}}/api/session/pause
+Content-Type: application/json
+
+{
+  "reason": 1
+}
+
+###
+
+### Resume manually
+POST {{VialTimerAPI_HostAddress}}/api/session/resume
+Content-Type: application/json
+
+{
+  "reason": 1
+}
+
+###
+
+### Switch to TheVoid
+POST {{VialTimerAPI_HostAddress}}/api/session/plane
+Content-Type: application/json
+
+{
+  "targetPlane": 1
+}
+
+###
+
+### Switch to RealWorld
+POST {{VialTimerAPI_HostAddress}}/api/session/plane
+Content-Type: application/json
+
+{
+  "targetPlane": 0
+}
+
+###
+
+### End session
+DELETE {{VialTimerAPI_HostAddress}}/api/session
