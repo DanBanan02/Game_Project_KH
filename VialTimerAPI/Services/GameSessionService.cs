@@ -68,20 +68,25 @@ public class GameSessionService
             return true;
         }
     }
+
     public bool PauseSession(PauseReason reason)
     {
         lock (_sessionLock)
         {
-            if(_activeSession == null)
-            return false;
+            if (_activeSession == null)
+                return false;
+
+            if (_activeSession.Status != GameStatus.Running)
+                return false;
 
             if (reason == PauseReason.None)
-            return false;
+                return false;
 
             _timeEngine.Update(_activeSession);
 
+            // Update kan ha ført til GameOver.
             if (_activeSession.Status != GameStatus.Running)
-            return false;
+                return false;
 
             _activeSession.Status = GameStatus.Paused;
             _activeSession.PauseReason = reason;
@@ -89,6 +94,7 @@ public class GameSessionService
             return true;
         }
     }
+
     public bool ResumeSession(PauseReason reason)
     {
         lock (_sessionLock)
@@ -104,7 +110,7 @@ public class GameSessionService
             _activeSession.PauseReason = PauseReason.None;
             _activeSession.Status = GameStatus.Running;
 
-            _timeEngine.ResetTimeStamp(_activeSession);
+            _timeEngine.ResetTimestamp(_activeSession);
 
             return true;
         }
