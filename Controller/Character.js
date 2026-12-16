@@ -378,7 +378,7 @@ const Animate_Character = (() => {
         );
 
 
-        // Calculate leg rotation
+        // Calculate leg Rotation
         const thighAngle =
             -Math.atan2(
                 kneeX - hipX,
