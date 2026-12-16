@@ -1,81 +1,135 @@
-/* Keyboard State */
+// Keys remembers held keys.
+// These two flags remember a single press.
 const Keys = {};
 
+let Crouch_Pressed = false;
+let Climb_Pressed = false;
 
-/* Key Press */
+
+// Key press
 document.addEventListener("keydown", (Event) => {
 
-    Keys[Event.code] = true;
+    const Key = Event.code;
 
-    /* Prevent Browser Scrolling */
-    if (["Space", "ArrowUp", "ArrowLeft", "ArrowRight"]
-        .includes(Event.code))
+    Keys[Key] = true;
+
+
+    // Prevent browser scrolling
+    if (Key === "Space" || Key.startsWith("Arrow"))
     {
         Event.preventDefault();
     }
 
-    /* Prevent Repeated Console Messages */
+
+    // Prevent repeated actions
     if (Event.repeat) return;
 
-    switch (Event.code)
+
+    switch (Key)
     {
-        /* Move Right */
+        // Move right
         case "KeyD":
         case "ArrowRight":
-            console.log(Event.code + " | Moving Right");
+
+            console.log(Key + " | Moving right");
+
             break;
 
-        /* Move Left */
+
+        // Move left
         case "KeyA":
         case "ArrowLeft":
-            console.log(Event.code + " | Moving Left");
+
+            console.log(Key + " | Moving left");
+
             break;
 
-        /* Jump */
+
+        // Running
+        case "ShiftLeft":
+        case "ShiftRight":
+
+            console.log(Key + " | Run key held");
+
+            break;
+
+
+        // Crouching or sliding
+        case "KeyC":
+        case "KeyS":
+        case "ArrowDown":
+
+            Crouch_Pressed = true;
+
+            console.log(Key + " | Crouch or slide");
+
+            break;
+
+
+        // Climbing
+        case "KeyE":
+
+            Climb_Pressed = true;
+
+            console.log(Key + " | Try to climb");
+
+            break;
+
+
+        // Jumping
         case "KeyW":
         case "Space":
         case "ArrowUp":
 
-            if (Player.Grounded)
+            if (Player.Active_Move)
             {
-                Jump();
-                console.log(Event.code + " | Jumping");
+                console.log(
+                    Key + " | Finish the current move first"
+                );
             }
+
+            else if (!Player.Grounded)
+            {
+                console.log(Key + " | Already airborne");
+            }
+
             else
             {
-                console.log(Event.code + " | Already Airborne");
+                Jump();
+
+                console.log(Key + " | Jumping");
             }
 
             break;
 
-            /* Running */
-            case "ShiftLeft":
-            case "ShiftRight":
-                console.log(Event.code + " | Run key held");
-                break;
 
-        /* Unassigned Keys */
+        // Unassigned keys
         default:
-            console.log(Event.code + " | Unassigned Key");
-            break;
+
+            console.log(Key + " | Unassigned key");
     }
 });
 
 
-/* Key Release */
+// Key release
 document.addEventListener("keyup", (Event) => {
 
     Keys[Event.code] = false;
 
-    console.log(Event.code + " | Key Released");
+    console.log(Event.code + " | Key released");
+
 });
 
 
-/* Reset Input When Window Loses Focus */
+// Reset keyboard input when switching windows
 window.addEventListener("blur", () => {
+
+    Crouch_Pressed = false;
+    Climb_Pressed = false;
 
     for (const Key in Keys)
     {
         Keys[Key] = false;
     }
+
 });

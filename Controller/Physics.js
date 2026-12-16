@@ -1,39 +1,62 @@
-/* Character Jump */
+/* ========================================== */
+/* CHARACTER JUMP                             */
+/* ========================================== */
+
 function Jump()
 {
-    /* Prevent Midair Jumping */
+    // Prevent jumping in the air
     if (!Player.Grounded) return;
 
-    /* Apply Jump Velocity */
+
+    // Apply jump velocity
     Player.Velocity_Y = -Player.Jump_Force;
 
-    /* Update Character State */
+
+    // Character leaves the ground
     Player.Grounded = false;
 }
 
 
-/* Character Physics */
+/* ========================================== */
+/* CHARACTER PHYSICS                          */
+/* ========================================== */
+
 function Physics(Delta_Time)
 {
-    /* Apply Gravity */
-    Player.Velocity_Y += Player.Gravity * Delta_Time;
+    // Climbing controls the vertical position
+    if (Player.Active_Move === "Climb") return;
 
-    /* Calculate Vertical Distance */
-    const Distance_Y = Player.Velocity_Y * Delta_Time;
 
-    /* Check Falling State */
-    const Falling = Player.Velocity_Y >= 0;
+    // Apply gravity
+    Player.Velocity_Y +=
+        Player.Gravity * Delta_Time;
 
-    /* Check Vertical Collision */
-    const Collision = Check_Collision_Y(Distance_Y);
 
-    /* Update Vertical Position */
+    // Calculate vertical movement
+    const Distance_Y =
+        Player.Velocity_Y * Delta_Time;
+
+
+    // Check whether the character is falling
+    const Falling =
+        Player.Velocity_Y >= 0;
+
+
+    // Check vertical collisions
+    const Collision =
+        Check_Collision_Y(Distance_Y);
+
+
+    // Update vertical position
     Player.Position_Y += Collision.Distance;
 
-    /* Update Grounded State */
-    Player.Grounded = Collision.Hit && Falling;
 
-    /* Stop Vertical Velocity on Collision */
+    // Update grounded state
+    Player.Grounded =
+        Collision.Hit && Falling;
+
+
+    // Stop vertical movement after collision
     if (Collision.Hit)
     {
         Player.Velocity_Y = 0;
