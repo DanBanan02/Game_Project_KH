@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Security.Cryptography.X509Certificates;
 using VialTimerAPI.Models;
 
 namespace VialTimerAPI.Services;
@@ -43,7 +42,7 @@ public void Update(GameSession session)
             TimeSpan.FromSeconds(adjustedSeconds);
     }
 }
-    public void ResetTimeStamp(GameSession session)
+    public void ResetTimestamp(GameSession session)
     {
         session.LastTimestamp = Stopwatch.GetTimestamp();
     }

@@ -68,23 +68,68 @@ public class GameSessionService
             return true;
         }
     }
+
     public bool PauseSession(PauseReason reason)
     {
         lock (_sessionLock)
         {
-            if(_activeSession == null)
-            return false;
+            if (_activeSession == null)
+                return false;
+
+            if (_activeSession.Status != GameStatus.Running)
+                return false;
 
             if (reason == PauseReason.None)
-            return false;
+                return false;
 
             _timeEngine.Update(_activeSession);
 
+            // Update kan ha ført til GameOver.
             if (_activeSession.Status != GameStatus.Running)
-            return false;
+                return false;
 
             _activeSession.Status = GameStatus.Paused;
             _activeSession.PauseReason = reason;
+
+            return true;
+        }
+    }
+
+    public bool SwitchPlane(GamePlane targetPlane)
+    {
+        lock (_sessionLock)
+        {
+            if (_activeSession == null)
+                return false;
+
+            if (_activeSession.Status != GameStatus.Running)
+                return false;
+
+            if (_activeSession.CurrentPlane == targetPlane)
+                return false;
+
+            // Oppdater tiden på nåværende plane.
+            _timeEngine.Update(_activeSession);
+
+            // Kontroller om oppdateringen førte til GameOver.
+            if (_activeSession.Status != GameStatus.Running)
+                return false;
+
+            // Krediter Void-tid når spilleren returnerer.
+            if (_activeSession.CurrentPlane == GamePlane.TheVoid &&
+                targetPlane == GamePlane.RealWorld)
+            {
+                _activeSession.RealWorldTimeRemaining +=
+                    _activeSession.VoidTimeElapsed;
+
+                _activeSession.VoidTimeElapsed = TimeSpan.Zero;
+            }
+
+            // Bytt plane.
+            _activeSession.CurrentPlane = targetPlane;
+
+            // Start en ny tidsmåling.
+            _timeEngine.ResetTimestamp(_activeSession);
 
             return true;
         }
@@ -104,7 +149,7 @@ public class GameSessionService
             _activeSession.PauseReason = PauseReason.None;
             _activeSession.Status = GameStatus.Running;
 
-            _timeEngine.ResetTimeStamp(_activeSession);
+            _timeEngine.ResetTimestamp(_activeSession);
 
             return true;
         }
