@@ -95,6 +95,45 @@ public class GameSessionService
         }
     }
 
+    public bool SwitchPlane(GamePlane targetPlane)
+    {
+        lock (_sessionLock)
+        {
+            if (_activeSession == null)
+                return false;
+
+            if (_activeSession.Status != GameStatus.Running)
+                return false;
+
+            if (_activeSession.CurrentPlane == targetPlane)
+                return false;
+
+            // Oppdater tiden på nåværende plane.
+            _timeEngine.Update(_activeSession);
+
+            // Kontroller om oppdateringen førte til GameOver.
+            if (_activeSession.Status != GameStatus.Running)
+                return false;
+
+            // Krediter Void-tid når spilleren returnerer.
+            if (_activeSession.CurrentPlane == GamePlane.TheVoid &&
+                targetPlane == GamePlane.RealWorld)
+            {
+                _activeSession.RealWorldTimeRemaining +=
+                    _activeSession.VoidTimeElapsed;
+
+                _activeSession.VoidTimeElapsed = TimeSpan.Zero;
+            }
+
+            // Bytt plane.
+            _activeSession.CurrentPlane = targetPlane;
+
+            // Start en ny tidsmåling.
+            _timeEngine.ResetTimestamp(_activeSession);
+
+            return true;
+        }
+    }
     public bool ResumeSession(PauseReason reason)
     {
         lock (_sessionLock)
