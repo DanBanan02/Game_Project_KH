@@ -5,36 +5,44 @@ using VialTimerAPI.Models;
 namespace VialTimerAPI.Services;
 public class VialTimeEngine
 {
-    public void start(GameSession session)
+    public void Start(GameSession session)
     {
         session.LastTimestamp = Stopwatch.GetTimestamp(); //Lagrer tidspunktet når spilløkten starter. dette blir referansepunkt for neste tidsberegning
     }
-    public void Update(GameSession session) 
+    
+public void Update(GameSession session)
+{
+    if (session.Status != GameStatus.Running)
+        return;
+
+    long currentTimestamp = Stopwatch.GetTimestamp();
+
+    double elapsedSeconds =
+        (currentTimestamp - session.LastTimestamp)
+        / (double)Stopwatch.Frequency;
+
+    session.LastTimestamp = currentTimestamp;
+
+    double adjustedSeconds =
+        elapsedSeconds * session.TimeMultiplier;
+
+    if (session.CurrentPlane == GamePlane.RealWorld)
     {
-        if(session.Status != GameStatus.Running)
-        return;
+        session.RealWorldTimeRemaining -=
+            TimeSpan.FromSeconds(adjustedSeconds);
 
-        if (session.Status != GameStatus.Running)
-        return;
-
-        long currentTimestamp = Stopwatch.GetTimestamp();//Stopwatch.Time() gir oss et tall, ikke sekunder. Stopwatch.Frequency forteller hvor mange tidsenheter som tilsvarer ett sekund.
-
-        double elapsedSeconds = (currentTimestamp - session.LastTimestamp)/(double)Stopwatch.Frequency;
-
-        session.LastTimestamp = currentTimestamp;
-
-        double adjustedSeconds = elapsedSeconds * session.TimeMultiplier;
-
-        session.RealWorldTimeRemaining -= TimeSpan.FromSeconds(adjustedSeconds); //her trekker vi fra den beregnede tiden fra HP tiden
-
-        if(session.RealWorldTimeRemaining <= TimeSpan.Zero)
+        if (session.RealWorldTimeRemaining <= TimeSpan.Zero)
         {
-            //
             session.RealWorldTimeRemaining = TimeSpan.Zero;
-            session.Status = GameStatus.GameOver; 
+            session.Status = GameStatus.GameOver;
         }
     }
-
+    else if (session.CurrentPlane == GamePlane.TheVoid)
+    {
+        session.VoidTimeElapsed +=
+            TimeSpan.FromSeconds(adjustedSeconds);
+    }
+}
     public void ResetTimeStamp(GameSession session)
     {
         session.LastTimestamp = Stopwatch.GetTimestamp();

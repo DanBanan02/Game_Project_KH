@@ -1,4 +1,5 @@
 
+using System.ComponentModel.Design;
 using VialTimerAPI.Models;
 
 namespace VialTimerAPI.Services;
@@ -63,6 +64,47 @@ public class GameSessionService
             {
                 _activeSession.Status = GameStatus.Ended;
             }
+
+            return true;
+        }
+    }
+    public bool PauseSession(PauseReason reason)
+    {
+        lock (_sessionLock)
+        {
+            if(_activeSession == null)
+            return false;
+
+            if (reason == PauseReason.None)
+            return false;
+
+            _timeEngine.Update(_activeSession);
+
+            if (_activeSession.Status != GameStatus.Running)
+            return false;
+
+            _activeSession.Status = GameStatus.Paused;
+            _activeSession.PauseReason = reason;
+
+            return true;
+        }
+    }
+    public bool ResumeSession(PauseReason reason)
+    {
+        lock (_sessionLock)
+        {
+            if (_activeSession == null)
+            return false;
+
+            if (_activeSession.Status != GameStatus.Paused)
+            return false;
+
+            if (_activeSession.PauseReason !=reason)
+            return false;
+            _activeSession.PauseReason = PauseReason.None;
+            _activeSession.Status = GameStatus.Running;
+
+            _timeEngine.ResetTimeStamp(_activeSession);
 
             return true;
         }
