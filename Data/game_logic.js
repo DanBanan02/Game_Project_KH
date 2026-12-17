@@ -2,18 +2,20 @@ function syntaxProgress () {
 
 let syntaxCompleted = true;
 
-    if (syntaxCompleted === 3) {
-  console.log("Player has completed all three tasks");
-    } else (syntaxCompleted < 3)
-  console.log("Player is missing enough tasks");
+    if (syntaxCompleted += 1) {
+  console.log("Player has finished a task");
+    } else if (syntaxCompleted = 2)
+  console.log("Player is almost finished");
+     else if (syntaxCompleted === 3) {
+    console.log("Player has completed all challenges")
+    }
 }
-
 
 let playerOverworld = true;
 
 function playerCurrentWorld() {
 
-    if (playerOverworld === true) {
+    if (playerOverworld = true) {
         console.log("Jacques is in the Overworld");
     } else {
         console.log("Jacques is in the Void");
@@ -38,8 +40,6 @@ playerCurrentWorld();
 teleportPlayer();
 
 playerCurrentWorld();
-
-teleportPlayer();
 
 playerCurrentWorld();
 
