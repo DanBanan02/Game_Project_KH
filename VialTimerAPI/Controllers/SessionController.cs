@@ -73,18 +73,18 @@ public IActionResult PauseSession([FromBody] PauseRequest request)
     if (!Enum.IsDefined(request.Reason) ||
         request.Reason == PauseReason.None)
     {
-        return BadRequest(new
+        return BadRequest(new ApiErrorResponse
         {
-            message = "Invalid pause reason."
+            Message = "Invalid pause reason."
         });
     }
 
     var paused = _sessionService.PauseSession(request.Reason);
 
     if (!paused)
-        return Conflict(new
+        return Conflict(new ApiErrorResponse
         {
-            message = "The session could not be paused."
+            Message = "The session could not be paused."
         });
 
     return NoContent();
@@ -96,18 +96,18 @@ public IActionResult ResumeSession([FromBody] ResumeRequest request)
     if (!Enum.IsDefined(request.Reason) ||
         request.Reason == PauseReason.None)
     {
-        return BadRequest(new
+        return BadRequest(new ApiErrorResponse
         {
-            message = "Invalid resume reason."
+            Message = "Invalid resume reason."
         });
     }
 
     var resumed = _sessionService.ResumeSession(request.Reason);
 
     if (!resumed)
-        return Conflict(new
+        return Conflict(new ApiErrorResponse
         {
-            message = "The session could not be resumed."
+            Message = "The session could not be resumed."
         });
 
     return NoContent();
@@ -118,18 +118,18 @@ public IActionResult SwitchPlane([FromBody] SwitchPlaneRequest request)
 {
     if (!Enum.IsDefined(request.TargetPlane))
     {
-        return BadRequest(new
+        return BadRequest(new ApiErrorResponse
         {
-            message = "Invalid target plane."
+            Message = "Invalid target plane."
         });
     }
 
     var switched = _sessionService.SwitchPlane(request.TargetPlane);
 
     if (!switched)
-        return Conflict(new
+        return Conflict(new ApiErrorResponse
         {
-            message = "The plane could not be changed."
+            Message = "The plane could not be changed."
         });
 
     return NoContent();
