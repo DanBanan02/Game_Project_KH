@@ -30,9 +30,9 @@ public class SessionController : ControllerBase
         }
         catch (InvalidOperationException)
         {
-            return Conflict(new
+            return Conflict(new ApiErrorResponse
             {
-                message = "An active game session already exists."
+                Message = "An active game session already exists."
             });
         }
     }
@@ -43,7 +43,10 @@ public class SessionController : ControllerBase
         var session = _sessionService.GetSession();
 
         if (session == null)
-            return NotFound();
+            return NotFound(new ApiErrorResponse
+            {
+                Message = "No active game session exists"
+            });
 
         return Ok(ToResponse(session));
     }
@@ -54,9 +57,13 @@ public class SessionController : ControllerBase
         var ended = _sessionService.EndSession();
 
         if (!ended)
+        {
+            return NotFound(new ApiErrorResponse
+            {
+                Message = "No active game session"
+            });
+        }
             return NotFound();
-
-        return NoContent();
     }
 
 
