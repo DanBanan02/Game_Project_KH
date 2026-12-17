@@ -11,6 +11,10 @@
         "X": 624,
         "Y": 2752
     },
+    "Enemies": [],
+    "Items": [],
+    "Decorations": [],
+    "Triggers": [],
     "Objects": [
         {
             "ID": 1,
@@ -3642,9 +3646,5 @@
             "Height": 32,
             "Color": "#344960"
         }
-    ],
-    "Enemies": [],
-    "Items": [],
-    "Decorations": [],
-    "Triggers": []
+    ]
 }
