@@ -1,0 +1,68 @@
+:root 
+    {
+        padding-top: var(--Btn_Space_Top, 5px);
+        padding-bottom: var(--Btn_Space_Bottom, 5px);
+
+        margin-top: var(--Btn_Space_TopX, 5px);
+        margin-bottom: var(--Btn_Space_BottomX, 5px);
+    }
+
+
+/* *************************** */
+    /* BUTTONS FOR MENY */
+/* *************************** */
+
+.Button
+{
+    display: flex;
+    justify-content: center;
+
+    background-color: orange;
+}
+
+#Btn1
+{
+    padding-top: var(--Btn_Space_Top);
+    padding-bottom: var(--Btn_Space_Bottom);
+
+        margin-top: var(--Btn_Space_TopX, 5px);
+        margin-bottom: var(--Btn_Space_BottomX, 5px);
+
+        color: blue;
+    
+}
+
+#Btn2
+{
+    padding-top: var(--Btn_Space_Top);
+    padding-bottom: var(--Btn_Space_Bottom);
+        margin-top: var(--Btn_Space_TopX, 5px);
+        margin-bottom: var(--Btn_Space_BottomX, 5px);
+}
+
+#Btn3
+{
+    padding-top: var(--Btn_Space_Top);
+    padding-bottom: var(--Btn_Space_Bottom);
+
+        margin-top: var(--Btn_Space_TopX, 5px);
+        margin-bottom: var(--Btn_Space_BottomX, 5px);
+}
+
+#Btn4
+{
+    padding-top: var(--Btn_Space_Top);
+    padding-bottom: var(--Btn_Space_Bottom);
+
+        margin-top: var(--Btn_Space_TopX, 5px);
+        margin-bottom: var(--Btn_Space_BottomX, 5px);
+}
+
+#Btn5
+{
+    padding-top: var(--Btn_Space_Top);
+    padding-bottom: var(--Btn_Space_Bottom);
+
+        margin-top: var(--Btn_Space_TopX, 5rem);
+        margin-bottom: var(--Btn_Space_BottomX, 5rem);
+}
