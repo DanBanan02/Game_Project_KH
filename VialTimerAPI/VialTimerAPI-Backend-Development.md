@@ -74,6 +74,7 @@ The enums help represent predefined states and values, reducing the use of arbit
 ### My Implementation
 
 I chose to represent the game session using a separate `GameSession` class, following common C# development practices. This allowed me to collect all information related to a game session in one place, making the code easier to read, understand and maintain. It also provides a clearer structure and separation of responsibilities within the API.
+I used enums because several parts of the API require a predefined set of possible values. Examples include the game session's status, the current game plane, and the reason for pausing. This makes the code more structured and readable while helping ensure that only valid predefined values are used.
 
 
 
@@ -93,7 +94,15 @@ The engine also applies the session's `TimeMultiplier` to elapsed time.
 
 ### Implementation Decisions
 
-[Explain how the time engine works in your own words. Describe why elapsed-time calculation was chosen instead of decrementing a timer every second.]
+For time calculations, I chose to use `Stopwatch` from `System.Diagnostics` because it provides a more precise way of measuring elapsed time. The system clock can be changed manually or automatically, which could potentially allow players to manipulate the game's time mechanics. `Stopwatch` is not affected by these changes, making it a more reliable solution.
+
+The API calculates the elapsed time when the client sends a request, rather than relying on a continuous countdown. This allows the API to maintain accurate time calculations independently of how frequently the client requests updates.
+
+The time mechanics were designed around the requirements of the game. In the RealWorld plane, the API needed to provide a countdown representing the player's remaining time. In TheVoid plane, the API needed to track the time spent there, which is later credited back to the player's remaining time when returning to the RealWorld.
+
+These mechanics were implemented within the same `VialTimeEngine`, using different logic depending on the player's current plane.
+
+The `TimeMultiplier` property was added to make the API more flexible and easier to extend with future game mechanics. It allows the time progression to be adjusted without changing the core time calculation logic. This was intended to simplify the implementation of future buffs, debuffs and enemy effects that could influence the player's time.
 
 ### 3.4 GameSessionService
 
@@ -114,7 +123,27 @@ When a player returns from TheVoid to RealWorld, the elapsed Void time is credit
 
 ### Implementation Decisions
 
-[Describe how the service manages the session. Explain any challenges or design decisions you encountered.]
+I created a separate `GameSessionService` to improve the structure and separation of responsibilities within the API. The service is responsible for managing the game session and its related functionality, such as creating, pausing, resuming, switching planes and ending a session.
+
+By keeping this logic separate from the `SessionController`, the code becomes easier to read, maintain and extend.
+
+I registered `GameSessionService` as a Singleton because the API is designed to manage one active game session at a time. This ensures that the same service instance is used across HTTP requests, allowing the API to maintain and manage the current session state throughout the game's lifetime.
+
+I used `lock` to ensure thread safety when accessing and modifying the game session. Since the API may receive multiple HTTP requests at the same time, the lock ensures that only one operation can modify or access the protected session state at a time. This helps prevent conflicting operations and keeps the session state consistent.
+
+The `CreateSession` method checks whether an active game session already exists before creating a new one. A new session cannot be created while the current session is running or paused. This ensures that the API only manages one active game session at a time, while still allowing the player to start a new session after the previous one has ended.
+
+The time accumulated in TheVoid is credited to the player's remaining time when switching back to the RealWorld. I chose this approach to keep the time management simpler and easier to track, as the accumulated time is handled as a single value rather than being credited continuously.
+
+This also avoids the need for separate API requests to credit small amounts of time. After the accumulated time is credited, the Void timer is reset to prevent the same time from being credited more than once.
+
+The pause and resume functionality was designed to distinguish between manual pauses and pauses caused by the game window losing focus. The API requires the resume request to match the original pause reason. This prevents a manually paused session from being resumed automatically when the game window regains focus.
+
+This approach ensures that the pause state is handled consistently and according to the reason the session was paused.
+
+The `EndSession` method is responsible for ending the active game session when the player returns to the main menu. However, the method preserves the `GameOver` status if the session has already reached that state.
+
+This is important because `GameOver` and `Ended` represent two different reasons for a session to terminate. Preserving the original status allows the application to distinguish between the player running out of time and the player choosing to end the session.
 
 ### 3.5 SessionController
 
@@ -137,7 +166,12 @@ The controller uses DTOs to define the data exchanged between the API and its cl
 
 ### Controller and Service Separation
 
-[Describe why the controller delegates game logic to GameSessionService instead of implementing the logic directly.]
+The main responsibility of the `SessionController` is to handle communication between the frontend and the backend logic. It receives HTTP requests from the frontend, calls the appropriate methods in `GameSessionService`, and returns HTTP responses to the client.
+
+By keeping the controller focused on handling requests and responses, the game session logic remains separated from the HTTP communication layer.
+
+I used different HTTP methods for the API endpoints, following common REST API conventions. The methods are chosen based on the operation being performed, such as retrieving, creating, or ending a game session. This makes the API more structured and intuitive for developers, as the HTTP methods help communicate the purpose of each endpoint.
+
 
 ## 4. DTOs and Data Exchange
 
@@ -149,8 +183,9 @@ The backend includes request DTOs for operations such as pausing, resuming, and 
 
 ### My Understanding of DTOs
 
-[Explain what you learned about DTOs and why they are useful in an API.]
+I introduced DTOs (Data Transfer Objects) to control the data exchanged between the frontend and backend. By defining separate objects for requests and responses, I can specify exactly which properties are sent and received.
 
+This also helps protect the internal `GameSession` model from being exposed directly to the frontend. It provides a clearer structure for data exchange and makes the API easier to maintain, as internal models can be changed without necessarily affecting the API's external data format.
 ## 5. Error Handling and Validation
 
 The API uses HTTP status codes to communicate the outcome of requests.
