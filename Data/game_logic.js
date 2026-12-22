@@ -9,6 +9,7 @@ const syntaxTracker = [
     {tasksCompleted: 1, Message: "Jacques is still missing 2 more tasks", Status: "Teleportation not available"},
     {tasksCompleted: 2, Message: "Jacques is still missing 1 more task", Status: "Teleportation not available"},
     {tasksCompleted: 3, Message: "Jacques has completed all tasks", Status: "Teleportation now available"}
+    
 ];
 
 syntaxTracker.find(item => {
@@ -16,7 +17,15 @@ syntaxTracker.find(item => {
     console.log(`${item.Status}`)
 });
 
+let tasksCompleted = true;
+
+if (tasksCompleted +- 0) {
+    console.log(`Player has currently done ${tasksCompleted}`);
+} 
+
 }
+
+
 
 // game checks if player is in overworld or the void
 
