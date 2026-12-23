@@ -1,0 +1,989 @@
+/* ==================================================
+   MENU VARIABLES
+   ================================================== */
+
+:root {
+    color-scheme: dark;
+    --cream: #fff1ce;
+    --gold: #f2c27a;
+    --edge: #c38f4f;
+    --ink: #081620;
+    --serif: Georgia, "Times New Roman", serif;
+}
+
+[hidden], .symbols {
+    display: none !important;
+}
+
+#menu, #pause, dialog, .moving-action {
+    box-sizing: border-box;
+}
+
+#menu *, dialog * {
+    box-sizing: border-box;
+}
+
+
+/* ==================================================
+   MAIN MENU
+   ================================================== */
+
+#menu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+
+    overflow: auto;
+
+    color: var(--cream);
+    padding: 46px 0 60px;
+
+    font: 15px/1.4 system-ui, sans-serif;
+
+    background: #0e2531;
+}
+
+
+/* ==================================================
+   BACKGROUND
+   ================================================== */
+
+.scenery, .shade {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.scenery {
+    background:
+        url("../../LDtk/Art/Backdrops/Mill.png")
+        64% center / cover no-repeat;
+
+    image-rendering: pixelated;
+}
+
+.shade {
+    background:
+
+        linear-gradient(
+            90deg,
+            #030d18f5,
+            #061520df 22%,
+            #06121d95 43%,
+            transparent 72%
+        ),
+
+        linear-gradient(
+            0deg,
+            #020b16c9,
+            transparent 27%,
+            transparent 85%,
+            #020b1647
+        );
+}
+
+
+/* ==================================================
+   PAUSE MENU BACKGROUND
+   ================================================== */
+
+#menu[data-screen="paused"] {
+    background: transparent;
+}
+
+#menu[data-screen="paused"] .scenery {
+    display: none;
+}
+
+#menu[data-screen="paused"] .shade {
+
+    background: linear-gradient(
+        90deg,
+        #020d19fa 0%,
+        #071a2dec 31%,
+        #03152888 75%,
+        #061324a6
+    );
+
+    backdrop-filter: blur(3px);
+
+}
+
+
+/* ==================================================
+   MENU PANEL
+   ================================================== */
+
+.panel {
+    position: relative;
+
+    width: clamp(335px, 33vw, 480px);
+
+    margin-block: auto;
+    margin-left: clamp(40px, 9vw, 175px);
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   GAME TITLE
+   ================================================== */
+
+h1, #menuTitle, dialog h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+
+    margin: 0;
+
+    text-shadow: 0 3px 9px #020d1b;
+}
+
+h1 {
+    color: #fff2cf;
+
+    font-size: clamp(69px, 6.9vw, 100px);
+
+    letter-spacing: .027em;
+    line-height: 1.04;
+
+    text-transform: uppercase;
+}
+
+h1 span, #menuTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 17px;
+}
+
+h1 span {
+    color: var(--gold);
+
+    font-size: .285em;
+
+    letter-spacing: .34em;
+
+    margin-bottom: .32em;
+
+    text-indent: .34em;
+}
+
+h1 span::before, h1 span::after {
+    content: "";
+
+    width: 18%;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold)
+    );
+}
+
+h1 span::after {
+    transform: scaleX(-1);
+}
+
+
+/* ==================================================
+   MENU TITLE
+   ================================================== */
+
+#menuTitle {
+    color: var(--gold);
+
+    font: 600 12px/1.4 system-ui, sans-serif;
+
+    letter-spacing: .28em;
+    text-indent: .28em;
+
+    text-transform: uppercase;
+
+    margin: clamp(19px, 4vh, 49px) 0 21px;
+}
+
+#menuTitle::before, #menuTitle::after {
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border: 1px solid var(--edge);
+
+    transform: rotate(45deg);
+}
+
+#menu[data-screen="paused"] h1 {
+    font-size: clamp(40px, 4.4vw, 64px);
+}
+
+#menu[data-screen="paused"] #menuTitle {
+    font-size: 16px;
+    margin-block: 20px;
+}
+
+
+/* ==================================================
+   BUTTON CONTAINER
+   ================================================== */
+
+nav {
+    display: grid;
+    gap: clamp(7px, 1.25vh, 14px);
+}
+
+
+/* ==================================================
+   BUTTON APPEARANCE
+   ================================================== */
+
+.action,
+#pause,
+dialog button,
+.moving-action {
+
+    color: var(--cream);
+
+    border: 1px solid #dcb57691;
+
+    background: linear-gradient(
+        90deg,
+        #081b29f7,
+        #112d3aeb
+    );
+
+    box-shadow:
+        inset 0 0 0 3px #06111c,
+        0 4px 12px #01061050;
+
+    font: 400 clamp(20px, 1.65vw, 25px)/1.2 var(--serif);
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+
+}
+
+
+/* DRAGGABLE MENU BUTTONS */
+
+.action {
+    position: relative;
+
+    /* <--- Show that the button can be grabbed */
+
+    cursor: grab;
+
+    min-height: clamp(48px, 7vh, 68px);
+
+    padding: 8px 20px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    /* Allow touch dragging */
+
+    touch-action: none;
+
+    text-align: left;
+
+    transition:
+        background-color 160ms,
+        box-shadow 160ms,
+        color 160ms;
+}
+
+
+/* BUTTON ICONS */
+
+.action svg, #pause svg {
+    fill: none;
+
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    width: 23px;
+    height: 23px;
+
+    flex: none;
+
+    color: var(--gold);
+}
+
+.action .external {
+    width: 16px;
+    height: 16px;
+
+    margin-left: auto;
+}
+
+.action span {
+    white-space: nowrap;
+}
+
+.action small {
+    margin-left: auto;
+
+    text-align: right;
+
+    color: #cbdbdf;
+
+    font: 500 12px/1.3 system-ui, sans-serif;
+}
+
+
+/* DISABLED BUTTONS */
+
+.action:disabled {
+    color: #a1b0b5;
+
+    background: #091823c7;
+
+    border-color: #68848b62;
+
+    cursor: default;
+
+    box-shadow: inset 0 0 0 3px #08141e;
+}
+
+.action:disabled svg,
+.action:disabled small {
+    color: #94a7af;
+}
+
+
+/* HIGHLIGHTED BUTTONS */
+
+.action:enabled:is(:hover, :focus),
+.action.moving,
+dialog #confirm,
+#pause:hover {
+
+    color: #241706;
+
+    border-color: #ffe4a5;
+
+    background: linear-gradient(
+        108deg,
+        #f9d68a,
+        #eeb463 75%,
+        #ffda8b
+    );
+
+    box-shadow:
+        inset 0 0 0 3px #a5622d,
+        inset 0 0 0 4px #ffe9af,
+        0 0 22px #f2ab5035;
+
+}
+
+.action:is(:hover, :focus, .moving):not(:disabled) :is(svg, small),
+#pause:hover svg {
+    color: inherit;
+}
+
+.action:focus-visible,
+#pause:focus-visible,
+dialog button:focus-visible {
+
+    outline: 2px solid #ffedb9;
+
+    outline-offset: 3px;
+
+}
+
+
+/* ==================================================
+   STATUS INFORMATION
+   ================================================== */
+
+#status {
+    margin: 19px 0 0;
+
+    min-height: 2.8em;
+
+    font-size: 14px;
+
+    color: #e4e8e9;
+
+    text-shadow: 0 1px 5px #000;
+}
+
+#status.error {
+    color: #ffbd97;
+}
+
+#menu[aria-busy="true"] nav {
+    pointer-events: none;
+    opacity: .6;
+}
+
+
+/* ==================================================
+   DROP ACTION HERE
+   ================================================== */
+
+#beacon {
+    position: fixed;
+
+    left: 68%;
+    top: 63%;
+
+    transform: translate(-50%, -50%);
+
+    width: max-content;
+    min-width: 180px;
+
+    padding: 17px;
+
+    display: grid;
+    justify-items: center;
+
+    gap: 18px;
+
+    user-select: none;
+}
+
+
+/* ==================================================
+   BEACON RING
+   ================================================== */
+
+.ring {
+    width: clamp(118px, 10.5vw, 164px);
+
+    aspect-ratio: 1;
+
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px dashed #fbd38f;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #7e462dce,
+        #102631ed 67%,
+        #0d1d2c
+    );
+
+    box-shadow:
+        inset 0 0 22px #fcaa453b,
+        0 0 0 5px #08111db3,
+        0 0 0 6px #f6c77e9c,
+        0 9px 28px #010d17;
+
+    transition:
+        transform 160ms,
+        border-color 160ms,
+        box-shadow 160ms;
+}
+
+.ring::before,
+.ring::after {
+
+    content: "";
+
+    position: absolute;
+
+    height: 10px;
+    width: 10px;
+
+    background: #ffda8d;
+
+    border: 2px solid #443022;
+
+    transform: rotate(45deg);
+
+}
+
+.ring::before {
+    top: -14px;
+}
+
+.ring::after {
+    bottom: -14px;
+}
+
+.ring svg {
+    height: 72%;
+    width: 58%;
+
+    filter: drop-shadow(0 0 9px #ff992bba);
+}
+
+
+/* DROP ACTION HERE TEXT */
+
+#dropText {
+    padding: 7px 15px;
+
+    font: 600 12px/1.3 system-ui, sans-serif;
+
+    letter-spacing: .12em;
+
+    text-transform: uppercase;
+
+    color: #ffe5a4;
+
+    background-color: #06121fee;
+
+    border-block: 1px solid #deb573aa;
+}
+
+
+/* ==================================================
+   DRAG AND DROP STYLES
+   ================================================== */
+
+
+/* <--- Change the cursor while dragging */
+
+.action.moving {
+    cursor: grabbing;
+}
+
+
+/* <--- Show the exact drop area while dragging */
+
+.dragging #beacon {
+    outline: 2px dashed #fbd38fb3;
+
+    background: #06121f55;
+}
+
+
+/* <--- Highlight when the pointer is inside */
+
+#menu.dragging #beacon.ready {
+    outline: 2px solid #fff7c5;
+
+    background: #efaa3c22;
+}
+
+
+/* Make the ring slightly larger while dragging */
+
+.dragging .ring {
+    transform: scale(1.06);
+
+    box-shadow:
+        0 0 40px #ffc35cab,
+        inset 0 0 18px #fab05275;
+}
+
+
+/* Make the ring glow when the drop is valid */
+
+#beacon.ready .ring {
+    border-style: solid;
+
+    border-color: #fff7c5;
+
+    background: radial-gradient(
+        circle,
+        #b7691c,
+        #743714f2
+    );
+
+    transform: scale(1.13);
+
+    box-shadow:
+        0 0 60px #ffc35cd9,
+        inset 0 0 18px #fab05275;
+}
+
+
+/* THE BUTTON FOLLOWING THE POINTER */
+
+.moving-action {
+    position: fixed;
+
+    z-index: 40;
+
+    /* <--- Keep the button centred on the pointer */
+
+    transform: translate(-50%, -50%);
+
+    padding: 10px 24px;
+
+    border-color: var(--gold);
+
+    font-size: 19px;
+
+    /* Prevent the preview from blocking the drop area */
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+footer {
+    position: fixed;
+
+    bottom: 21px;
+
+    left: clamp(40px, 9vw, 175px);
+
+    display: flex;
+
+    gap: 20px;
+
+    color: #c4d2d9;
+
+    font-size: 13px;
+}
+
+
+/* KEYBOARD INDICATORS */
+
+kbd {
+    display: inline-block;
+
+    min-width: 22px;
+
+    padding: 2px 5px;
+
+    border: 1px solid #95b1bd80;
+
+    border-radius: 4px;
+
+    background: #102536;
+
+    color: #ffe4af;
+
+    font: 600 12px system-ui, sans-serif;
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   PAUSE BUTTON
+   ================================================== */
+
+#pause {
+    position: fixed;
+
+    z-index: 10;
+
+    top: 16px;
+    right: 16px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 10px 15px;
+
+    font-size: 18px;
+}
+
+#pause svg {
+    width: 18px;
+    height: 18px;
+}
+
+
+/* ==================================================
+   CONFIRMATION WINDOW
+   ================================================== */
+
+dialog {
+    width: min(420px, 90vw);
+
+    background: linear-gradient(
+        145deg,
+        #163344,
+        #071420
+    );
+
+    color: var(--cream);
+
+    border: 1px solid var(--gold);
+
+    padding: 30px;
+
+    box-shadow:
+        inset 0 0 0 5px #08141f,
+        0 10px 40px #0009;
+}
+
+dialog::backdrop {
+    background: #020917c9;
+}
+
+dialog h2 {
+    font-size: 28px;
+}
+
+dialog p {
+    color: #d2e0e6;
+
+    line-height: 1.5;
+}
+
+dialog div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: end;
+
+    gap: 10px;
+
+    margin-top: 23px;
+}
+
+dialog button {
+    padding: 10px 18px;
+
+    font-size: 17px;
+}
+
+dialog button:hover {
+    filter: brightness(1.12);
+}
+
+
+/* ==================================================
+   SMALLER SCREEN HEIGHT
+   ================================================== */
+
+@media (max-height: 745px) {
+
+    #menu {
+        padding-block: 20px;
+    }
+
+    footer {
+        display: none;
+    }
+
+    #menu h1 {
+        font-size: 59px;
+    }
+
+    #menu #menuTitle {
+        margin-block: 14px;
+    }
+
+    .action {
+        min-height: 45px;
+    }
+
+    #status {
+        margin-top: 12px;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE SCREEN WIDTH
+   ================================================== */
+
+@media (max-width: 740px) {
+
+    #menu {
+        padding: 28px 0;
+
+        flex-direction: column;
+
+        align-items: center;
+    }
+
+    .shade {
+        background: linear-gradient(
+            180deg,
+            #06121e99,
+            #06121ec2 26%,
+            #05111cd4
+        );
+    }
+
+    .panel {
+        width: min(390px, 89vw);
+
+        margin: auto auto 0;
+    }
+
+    #menu h1 {
+        font-size: min(16vw, 73px);
+    }
+
+    #menu[data-screen="paused"] h1 {
+        font-size: 39px;
+    }
+
+    #menu #menuTitle {
+        margin-block: 14px;
+    }
+
+    .action {
+        gap: 10px;
+
+        padding-inline: 14px;
+
+        min-height: 46px;
+    }
+
+    .action small {
+        font-size: 11px;
+    }
+
+    #status {
+        margin-top: 12px;
+
+        font-size: 13px;
+    }
+
+    #beacon {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        transform: none;
+
+        padding: 10px 20px;
+
+        display: flex;
+
+        gap: 15px;
+
+        margin-bottom: auto;
+    }
+
+    .ring {
+        width: 63px;
+    }
+
+    #dropText {
+        font-size: 10px;
+    }
+
+    footer {
+        display: none;
+    }
+
+}
+
+
+/* ==================================================
+   VERY SMALL SCREEN HEIGHT
+   ================================================== */
+
+@media (max-height: 540px) {
+
+    #menu {
+        padding-block: 12px;
+
+        flex-direction: row;
+    }
+
+    .panel {
+        width: min(52vw, 375px);
+
+        margin: auto 0 auto 4vw;
+    }
+
+    #menu h1,
+    #menu[data-screen="paused"] h1 {
+        font-size: 33px;
+    }
+
+    #menu h1 span {
+        display: inline;
+
+        margin-right: .45em;
+
+        font-size: .55em;
+
+        letter-spacing: .05em;
+    }
+
+    #menu #menuTitle {
+        margin: 5px 0 8px;
+
+        font-size: 11px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    .action {
+        min-height: 35px;
+
+        padding: 5px 12px;
+
+        font-size: 16px;
+    }
+
+    .action svg {
+        height: 17px;
+        width: 17px;
+    }
+
+    .action small {
+        font-size: 10px;
+    }
+
+    #status {
+        font-size: 12px;
+    }
+
+    #beacon {
+        position: fixed;
+
+        left: 77%;
+        top: 50%;
+
+        display: grid;
+
+        transform: translate(-50%, -50%);
+    }
+
+    .ring {
+        width: 80px;
+    }
+
+    #dropText {
+        font-size: 10px;
+    }
+
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .action, .ring {
+        transition: none;
+    }
+
+}

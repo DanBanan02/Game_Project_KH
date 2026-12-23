@@ -1,0 +1,8 @@
+{
+    "name": "kh-game-menu",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "menu": "node launch.mjs"
+    }
+}

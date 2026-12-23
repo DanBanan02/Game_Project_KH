@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Last Beacon · Main Menu</title>
+
+    <!-- The game keeps its own styles. Menu rules are local to this page. -->
+    <link rel="stylesheet" href="../../Display/Style/Viewport.css">
+    <link rel="stylesheet" href="../../Display/Style/World.css">
+    <link rel="stylesheet" href="../../Display/Style/Platforms.css">
+    <link rel="stylesheet" href="../../Display/Style/Character.css">
+    <link rel="stylesheet" href="../../Display/Style/Vial_meter.css">
+    <link rel="stylesheet" href="./menu.css">
+</head>
+<body>
+
+    <!-- Same elements and hitbox as Data/index.html. Keep them measurable
+         while the menu covers the game so the controllers can read sizes. -->
+
+    <div class="Viewport">
+
+        <div class="Vial_meter">
+            <div id="Blood_liquid"></div>
+            <div id="Void_liquid"></div>
+            <div id="Vial_meter"></div>
+            <div id="Wax_meter"></div>
+        </div>
+
+        <div class="World">
+
+            <div class="Level_Geometry"></div>
+
+            <div class="Emo_Character"
+                 data-hitbox-top="39" data-hitbox-bottom="26"
+                 data-hitbox-left="73" data-hitbox-right="81">
+
+                <img class="EmoIdle"
+                     src="../../Assets/Character_Sprites/Emo_idle.gif"
+                     alt="Emo">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Menu artwork. The small icons share the same 24 by 24 view box. -->
+
+    <svg class="symbols" aria-hidden="true"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <symbol id="sword" viewBox="0 0 24 24">
+            <path d="m6 18 3-3M3 21l2-2m-2-2 4 4m-1-9 6 6m-2-5L19 4l3-1-1 4-9 9"/>
+        </symbol>
+
+        <symbol id="book" viewBox="0 0 24 24">
+            <path d="M6 3h13v18H6a2 2 0 0 1 0-4h13M4 19V5a2 2 0 0 1 2-2"/>
+            <path d="M10 3v9l2.5-2 2.5 2V3"/>
+        </symbol>
+
+        <symbol id="loadIcon" viewBox="0 0 24 24">
+            <path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v5l3 2"/>
+        </symbol>
+
+        <symbol id="tools" viewBox="0 0 24 24">
+            <path d="m3 17 13-13 4 4L7 21H3v-4Zm11-11 4 4M4 16l4 4M3 5l2-2 5 5-2 2ZM14 16l2-2 5 5-2 2Z"/>
+        </symbol>
+
+        <symbol id="home" viewBox="0 0 24 24">
+            <path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/>
+        </symbol>
+
+        <symbol id="play" viewBox="0 0 24 24">
+            <path d="M6 4v16l13-8Z"/>
+        </symbol>
+
+    </svg>
+
+    <!-- PAUSE BUTTON -->
+
+    <button id="pause" type="button" hidden
+            aria-keyshortcuts="Escape P">
+
+        <svg aria-hidden="true" viewBox="0 0 20 20">
+            <path d="M7 4v12m6-12v12" stroke-width="3"/>
+        </svg>
+
+        Pause <kbd>Esc</kbd>
+
+    </button>
+
+    <!-- MAIN MENU -->
+
+    <main id="menu" data-screen="main" aria-labelledby="menuTitle">
+
+        <div class="scenery" aria-hidden="true"></div>
+        <div class="shade" aria-hidden="true"></div>
+
+        <section class="panel">
+
+            <h1><span>The Last</span>Beacon</h1>
+
+            <h2 id="menuTitle">Main Menu</h2>
+
+            <!-- Only a drop on the beacon activates a menu action. -->
+
+            <nav aria-label="Game actions">
+
+                <!-- RESUME -->
+
+                <button type="button" class="action"
+                        data-action="resume" hidden>
+
+                    <svg aria-hidden="true">
+                        <use href="#play"/>
+                    </svg>
+
+                    <span id="resumeLabel">Continue</span>
+
+                </button>
+
+                <!-- NEW GAME -->
+
+                <button type="button" class="action"
+                        data-action="new">
+
+                    <svg aria-hidden="true">
+                        <use href="#sword"/>
+                    </svg>
+
+                    <span>New Game</span>
+
+                </button>
+
+                <!-- SAVE GAME -->
+
+                <button type="button" class="action"
+                        data-action="save" disabled>
+
+                    <svg aria-hidden="true">
+                        <use href="#book"/>
+                    </svg>
+
+                    <span>Save Game</span>
+
+                    <small id="SaveInfo">Start a game first</small>
+
+                </button>
+
+                <!-- LOAD SAVE -->
+
+                <button type="button" class="action"
+                        data-action="load" disabled>
+
+                    <svg aria-hidden="true">
+                        <use href="#loadIcon"/>
+                    </svg>
+
+                    <span>Load Save</span>
+
+                    <small id="LoadInfo">No save yet</small>
+
+                </button>
+
+                <!-- EDITOR MODE -->
+
+                <button type="button" class="action"
+                        data-action="editor">
+
+                    <svg aria-hidden="true">
+                        <use href="#tools"/>
+                    </svg>
+
+                    <span>Editor Mode</span>
+
+                    <svg class="external"
+                         aria-label="Opens in a new tab"
+                         viewBox="0 0 24 24">
+
+                        <path d="M6 18 18 6M7 6h11v11"/>
+
+                    </svg>
+
+                </button>
+
+                <!-- RETURN TO MAIN MENU -->
+
+                <button type="button" class="action"
+                        data-action="main" hidden>
+
+                    <svg aria-hidden="true">
+                        <use href="#home"/>
+                    </svg>
+
+                    <span>Main Menu</span>
+
+                </button>
+
+            </nav>
+
+            <p id="status" role="status" aria-live="polite"></p>
+
+        </section>
+
+        <!-- DROP ACTION HERE -->
+        <!-- Releasing a dragged command here runs it exactly once. -->
+
+        <div id="beacon" aria-hidden="true">
+
+            <div class="ring">
+
+                <svg viewBox="0 0 84 110">
+
+                    <defs>
+
+                        <linearGradient id="fire"
+                                        x1="0%" x2="0%"
+                                        y1="0%" y2="100%">
+
+                            <stop stop-color="#fffbd4"/>
+                            <stop offset=".54" stop-color="#ffce62"/>
+                            <stop offset="1" stop-color="#ed732d"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <path fill="url(#fire)"
+                          d="M43 5c4 19-22 28-14 48 4-3 6-7 7-11 0 14 13 16 8 31-18-1-28-10-27-24 3 3 5 5 8 5C17 37 40 25 43 5Zm4 8c15 12 21 26 14 38 5-2 6-7 6-10 10 18-1 30-19 32 12-18-15-22-1-48 1-4 1-8 0-12Z"/>
+
+                    <path fill="#fffbd4"
+                          d="m42 45 7 16-4 11-8-3-3-10Z"/>
+
+                    <path fill="none"
+                          stroke="#ffda83"
+                          stroke-width="3"
+                          d="M14 76h56M22 82h40m-32 5 12 15 12-15"/>
+
+                </svg>
+
+            </div>
+
+            <span id="dropText">Drop action here</span>
+
+        </div>
+
+        <footer>
+
+            <span><kbd>Esc</kbd> Cancel drag</span>
+
+        </footer>
+
+    </main>
+
+    <!-- CONFIRMATION WINDOW -->
+
+    <dialog id="confirmDialog"
+            aria-labelledby="confirmTitle"
+            aria-describedby="confirmText">
+
+        <h2 id="confirmTitle"></h2>
+
+        <p id="confirmText"></p>
+
+        <div>
+
+            <button id="cancel" autofocus>Cancel</button>
+
+            <button id="confirm">Confirm</button>
+
+        </div>
+
+    </dialog>
+
+    <!-- Reuse the project's classic scripts, including their shared state.
+         Our own frame driver supplies the menu and pause lifecycle. -->
+
+    <script src="../Character.js"></script>
+    <script src="../Keyboard.js"></script>
+    <script src="../Movment.js"></script>
+    <script src="../Collision.js"></script>
+    <script src="../Physics.js"></script>
+    <script src="../Camera.js"></script>
+    <script src="../Level.js"></script>
+    <script src="../../Data/game_logic.js"></script>
+
+    <!-- MENU SCRIPTS -->
+
+    <script src="./saves.js"></script>
+    <script src="./game.js"></script>
+    <script src="./menu.js"></script>
+
+</body>
+</html>
