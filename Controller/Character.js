@@ -1,6 +1,3 @@
-/* ========================================== */
-/* CHARACTER REFERENCE                        */
-/* ========================================== */
 
 const Character = document.querySelector(".Emo_Character");
 
@@ -50,16 +47,47 @@ const Animations = {
     // Standing Still
     Idle: "Emo_idle.gif",
 
-    // Movement
-    Walk: null,
-    Run: null,
 
-    // Special Movements
+    // Walking Animation
+    Walk: [
+        "limp/bleeding_limp_01.png",
+        "limp/bleeding_limp_02.png",
+        "limp/bleeding_limp_03.png",
+        "limp/bleeding_limp_04.png"
+    ],
+
+
+    // Running Animation
+    Run: [
+        "run/bleeding_run_01.png",
+        "run/bleeding_run_02.png",
+        "run/bleeding_run_03.png",
+        "run/bleeding_run_04.png",
+        "run/bleeding_run_05.png",
+        "run/bleeding_run_06.png",
+        "run/bleeding_run_07.png",
+        "run/bleeding_run_08.png"
+    ],
+
+
+    // Crouching Animation
     Crouch: null,
-    Slide: null,
+
+
+    // Sliding Animation
+    Slide: [
+        "slide/bleeding_slide_01.png",
+        "slide/bleeding_slide_02.png",
+        "slide/bleeding_slide_03.png",
+        "slide/bleeding_slide_04.png"
+    ],
+
+
+    // Climbing Animation
     Climb: null,
 
-    // Jump Animation Frames
+
+    // Jump Animation
     Jump: [
         "Jump/bleeding_jump_01.jpg",
         "Jump/bleeding_jump_02.jpg",
@@ -91,13 +119,10 @@ const Jump_Images = Animations.Jump.map(Frame => {
 
     };
 
-
     // Load animation frame
     Sprite.src = Animation_Folder + Frame;
 
-
     return Sprite;
-
 });
 
 
@@ -184,6 +209,106 @@ function Jump_Animation()
 
 
 /* ========================================== */
+/* WALK ANIMATION                             */
+/* ========================================== */
+
+// Remember when walking started
+let Walk_Start = 0;
+
+
+// Time between walking frames in milliseconds
+const Walk_Frame_MS = 150;
+
+
+function Walk_Animation()
+{
+    // Get the current time
+    const Now = performance.now();
+
+
+    // Restart animation when walking begins
+    if (!Animations.Walk.includes(Current_Animation))
+    {
+        Walk_Start = Now;
+    }
+
+
+    // Calculate the current walking frame
+    const Frame = Math.floor(
+
+        (Now - Walk_Start) / Walk_Frame_MS
+
+    ) % Animations.Walk.length;
+
+
+    // Display the selected walking frame
+    Change_Animation(Animations.Walk[Frame]);
+}
+
+
+/* ========================================== */
+/* RUN ANIMATION                              */
+/* ========================================== */
+
+// Remember when running started
+let Run_Start = 0;
+
+
+// Time between running frames in milliseconds
+const Run_Frame_MS = 80;
+
+
+function Run_Animation()
+{
+    // Get the current time
+    const Now = performance.now();
+
+
+    // Restart animation when running begins
+    if (!Animations.Run.includes(Current_Animation))
+    {
+        Run_Start = Now;
+    }
+
+
+    // Calculate the current running frame
+    const Frame = Math.floor(
+
+        (Now - Run_Start) / Run_Frame_MS
+
+    ) % Animations.Run.length;
+
+
+    // Display the selected running frame
+    Change_Animation(Animations.Run[Frame]);
+}
+
+
+/* ========================================== */
+/* SLIDE ANIMATION                            */
+/* ========================================== */
+
+function Slide_Animation()
+{
+    // Get the sliding animation frames
+    const Frames = Animations.Slide;
+
+
+    // Calculate the current sliding frame
+    const Frame = Math.min(
+
+        Math.floor(Player.Move_Progress * Frames.length),
+
+        Frames.length - 1
+
+    );
+
+
+    // Display the selected sliding frame
+    Change_Animation(Frames[Frame]);
+}
+
+/* ========================================== */
 /* UPDATE CHARACTER ANIMATION                 */
 /* ========================================== */
 
@@ -204,7 +329,7 @@ function Animate_Character()
     // Sliding
     else if (Player.Active_Move === "Slide")
     {
-        Change_Animation(Animations.Slide);
+        Slide_Animation(); 
     }
 
 
@@ -228,14 +353,14 @@ function Animate_Character()
         (Keys.ShiftLeft || Keys.ShiftRight)
     )
     {
-        Change_Animation(Animations.Run);
+        Run_Animation();
     }
 
 
     // Walking
     else if (Player.Horizontal_Speed > 0)
     {
-        Change_Animation(Animations.Walk);
+        Walk_Animation();
     }
 
 
