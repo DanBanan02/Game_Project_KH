@@ -1,53 +1,64 @@
-// Main goal of this system is to make sure that the syntax tasks are tracked after completion which then allows the player to teleport to the void dimension for debugging tasks once the player done enough, if not the player is not allowed to teleport.
+// Main goal of this system is to make sure that the syntax tasks are tracked after completion which then allows the player to teleport to the void dimension for debugging tasks and the overworld for syntax tasks with traversal abilities unlocked once the player done enough, if not the player is not allowed to teleport.
 
+const requiredTasksOverworld = 3;
 
-// purpose of progress function via the advanced array is to log the progress of the player and if the teleportation is available after X tasks are completed.
+const requiredTasksVoid = 3;
 
-// function progress() {
+let tasksCompletedOverWorld = 0;
 
-// const syntaxTracker = [
-//     {tasksCompleted: 0, Message: "Complete 3 tasks to activate the void teleporter", Status: "Teleportation not available"},
-//     {tasksCompleted: 1, Message: "Jacques is still missing 2 more tasks", Status: "Teleportation not available"},
-//     {tasksCompleted: 2, Message: "Jacques is still missing 1 more task", Status: "Teleportation not available"},
-//     {tasksCompleted: 3, Message: "Jacques has completed all tasks", Status: "Teleportation now available"}
+let tasksCompletedVoid = 0;
 
-// ];
+let canTeleportVoid = 0;
 
-const requiredTasks = 3;
-
-let tasksCompleted = 0;
-
-let canTeleport = false;
+let canTeleportOverworld = 0;
 
 function progress() {
 
-let remainingTasks = requiredTasks - tasksCompleted;
+let remainingTasksOverworld = requiredTasksOverworld - tasksCompletedOverWorld
 
-if (tasksCompleted >= requiredTasks) {
-    console.log("The player has completed all 3 tasks")
+if (tasksCompletedOverWorld >= requiredTasksOverworld) {
+    console.log("The player has completed all 3 tasks");
 
-    canTeleport = true;
+    canTeleportVoid = true;
 
-        console.log(`The player can teleport ${canTeleport}`);
+    console.log(`The player can teleport to the void ${canTeleportVoid}`);
 
 
 } else {
+        
+    console.log(`The player has completed ${tasksCompletedOverWorld} out of ${requiredTasksOverworld} overworld tasks`);
+    console.log(`The player needs to complete ${remainingTasksOverworld} overworld tasks`);
+    console.log(`The player can teleport to the void ${canTeleportVoid}`);
+
+    canTeleportVoid = false;
+}
+
+let remainingTasksVoid = requiredTasksVoid - tasksCompletedVoid;
+
+if (tasksCompletedVoid >= requiredTasksVoid) {
+    console.log("The player has completed all 3 tasks")
+
+    canTeleportOverworld = true;
+
+        console.log(`The player can teleport to overworld ${canTeleportOverworld}`);
+
+} else {
     
-    canTeleport = false;
+    canTeleportOverworld = false;
     
-    console.log(`The player has completed ${tasksCompleted} out of ${requiredTasks} tasks`);
-    console.log(`The player needs to complete ${remainingTasks} tasks` );
-    console.log(`The player can teleport ${canTeleport}`);
+    console.log(`The player has completed ${tasksCompletedVoid} out of ${requiredTasksVoid} void tasks`);
+    console.log(`The player needs to complete ${remainingTasksVoid} void tasks` );
+    console.log(`The player can teleport ${canTeleportVoid}`);
 }
 
 }
 
-function completeTask() {
+function completeTaskOverworld() {
 
-    if (tasksCompleted < requiredTasks) {
+    if (tasksCompletedOverWorld < requiredTasksOverworld) {
 
-        tasksCompleted = tasksCompleted + 1;
-        console.log(`Player has completed ${tasksCompleted}`);
+        tasksCompletedOverWorld = tasksCompletedOverWorld + 1;
+        console.log(`Player has completed ${tasksCompletedOverWorld} tasks`);
 
     } else {
 
@@ -56,9 +67,19 @@ function completeTask() {
     }
 }
 
+function completeTaskVoid() {
 
-completeTask();
-// game checks if player is in overworld or the void
+    if (tasksCompletedVoid < requiredTasksVoid) {
+
+        tasksCompletedVoid = tasksCompletedVoid + 1;
+        console.log(`Player has completed ${tasksCompletedVoid} tasks`);
+
+    } else {
+
+        console.log(`No more tasks to complete`);
+
+    }
+}
 
 function checkPlayerWorld() {
 
@@ -74,11 +95,10 @@ let playerCurrentWorld = true;
 
 progress();
 
-completeTask();
+completeTaskOverworld();
 progress();
 
-completeTask();
+completeTaskVoid();
 progress();
 
-completeTask();
-progress();
+checkPlayerWorld();
