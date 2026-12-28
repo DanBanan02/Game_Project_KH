@@ -63,7 +63,7 @@ public class SessionController : ControllerBase
                 Message = "No active game session"
             });
         }
-            return NotFound();
+            return NoContent();
     }
 
 

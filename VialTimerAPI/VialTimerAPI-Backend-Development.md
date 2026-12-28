@@ -243,7 +243,7 @@ Valid requests were used to verify that operations such as creating, pausing, re
 This helped verify that the API handled both normal operations and unexpected requests correctly.
 ### Challenges and Solutions
 
-[Describe any bugs, unexpected results, or challenges you encountered and how you resolved them.]
+The manual testing confirmed that the implemented API endpoints behaved as expected during the tests. Both valid and invalid requests were tested to verify that the session rules and error handling worked as intended.
 
 ## 7. Frontend Integration
 
