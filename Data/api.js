@@ -35,28 +35,37 @@ async function apiRequest(endpoint = "", method = "GET", body = null) {
 }
 
 // Session operations
-export async function createSession() {
+async function createSession() {
     return await apiRequest("", "POST");
 }
 
-export async function getSession() {
+async function getSession() {
     return await apiRequest("", "GET");
 }
 
-export async function endSession() {
+async function endSession() {
     return await apiRequest("", "DELETE");
 }
 
 // Pause and resume
-export async function pauseSession(reason) {
+async function pauseSession(reason) {
     return await apiRequest("/pause", "POST", { reason });
 }
 
-export async function resumeSession(reason) {
+async function resumeSession(reason) {
     return await apiRequest("/resume", "POST", { reason });
 }
 
 // Plane switching
-export async function switchPlane(targetPlane) {
+async function switchPlane(targetPlane) {
     return await apiRequest("/plane", "POST", { targetPlane });
 }
+// Make API functions available to the frontend
+window.VialTimerAPI = {
+    createSession,
+    getSession,
+    endSession,
+    pauseSession,
+    resumeSession,
+    switchPlane
+};
