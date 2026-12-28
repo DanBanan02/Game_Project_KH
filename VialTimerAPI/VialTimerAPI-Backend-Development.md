@@ -205,7 +205,12 @@ This provides a consistent JSON structure for error responses.
 
 ### Implementation Decisions
 
-[Explain why a standardized error response was chosen and how you tested it.]
+I chose to use a shared `ApiErrorResponse` DTO instead of creating separate response classes for each error type. This provides a consistent structure for error responses, containing a success indicator and a descriptive message.
+
+Combined with standard HTTP status codes, this allows the frontend to identify the type of error and understand what went wrong without requiring multiple response formats.
+
+I decided to keep the error handling relatively simple, as a more complex error handling system was not necessary for the scope of this project.
+
 
 ## 6. Testing
 
@@ -225,8 +230,17 @@ The tests included:
 
 ### Testing Results
 
-[Describe what the tests confirmed.]
+I used the `VialTimerAPI.http` file with the REST Client extension in Visual Studio Code to test the API during development. At this stage, the frontend was not yet functional, so this allowed me to send HTTP requests directly to the API and verify its behaviour independently.
 
+All API testing was performed manually using the REST Client extension in Visual Studio Code. HTTP requests were defined and executed directly from the `VialTimerAPI.http` file.
+
+After sending each request, I inspected the HTTP status codes and response bodies to verify that the API behaved as expected. This allowed me to test individual endpoints and game session functionality without relying on the frontend.
+
+Testing was performed to verify that the API followed the rules and behaviour defined for the game session functionality. This included testing both valid and invalid requests.
+
+Valid requests were used to verify that operations such as creating, pausing, resuming and switching planes worked as expected. Invalid requests were used to ensure that the API rejected operations that violated the defined rules, such as creating multiple active sessions or attempting to switch planes after reaching `GameOver`.
+
+This helped verify that the API handled both normal operations and unexpected requests correctly.
 ### Challenges and Solutions
 
 [Describe any bugs, unexpected results, or challenges you encountered and how you resolved them.]
