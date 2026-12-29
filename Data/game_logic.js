@@ -100,14 +100,23 @@ function unlockAbility () {
     { ability: "Slide", voidLevel: 3}
 ];
 
-abilityUnlock.filter(item =>  {
-    console.log(`The player has unlocked ${item.ability}`);
-});
+abilityUnlock.filter(item => {
+    
+// this string of code determines how many more abilities the player can unlock based on level progress
+
+    if (item.voidLevel >= 3) {
+    console.log("Player can't unlock more abilities")
+    } else if (item.voidLevel < 3) {
+        console.log("Player can unlock abilities")
+    }
+
+    });
 
     if (tasksCompletedVoid >= requiredTasksVoid) {
 
     abilityUnlock = voidLevel + completeTaskVoid;
-    }
+    
+}
 
 }
 
