@@ -90,31 +90,24 @@ function completeTaskVoid() {
 
 }
 
+// game logs what ability is unlocked depending on what void stage is completed.
+
 function unlockAbility () {
 
-    let = ability;
-
     const abilityUnlock = [
-    { ability: "Jump"},
-    { ability: "Climb"},
-    { ability: "Slide"}
+    { ability: "Jump", voidLevel: 1},
+    { ability: "Climb", voidLevel: 2},
+    { ability: "Slide", voidLevel: 3}
 ];
 
-const unlockedAbilities = [];
-
-ability.filter(item => {
-    console.log(`The player has unlocked these abilities ${item.abilityUnlock}`);
+abilityUnlock.filter(item =>  {
+    console.log(`The player has unlocked ${item.ability}`);
 });
-
-
 
     if (tasksCompletedVoid >= requiredTasksVoid) {
 
-    tasksCompleted = requiredTasksVoid = abilityUnlock;
+    abilityUnlock = voidLevel + completeTaskVoid;
     }
-
-    console.log(`The player has obtained${abilityUnlock}`);
-
 
 }
 
@@ -133,3 +126,4 @@ let playerCurrentworld = true;
 overworldProgress();
 
 unlockAbility();
+
