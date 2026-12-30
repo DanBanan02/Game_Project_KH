@@ -1,145 +1,127 @@
-// Main goal of this system is to make sure that the syntax tasks are tracked after completion which then allows the player to teleport to the void dimension for debugging tasks and the overworld for syntax tasks with traversal abilities unlocked once the player done enough, if not the player is not allowed to teleport.
+// Main goal of this system is to track completed syntax tasks,
+// allowing the player to teleport between the Overworld and the Void
+// and unlock traversal abilities through debugging tasks.
 
 const requiredTasksOverworld = 3;
-
 const requiredTasksVoid = 3;
 
 let tasksCompletedOverworld = 0;
-
 let tasksCompletedVoid = 0;
 
 let canTeleportVoid = false;
-
 let canTeleportOverworld = false;
 
-function overworldProgress() {
+// Tracks Overworld progression
 
-const remainingTasksOverworld =
-    
-    requiredTasksOverworld - tasksCompletedOverworld;
+function overworldProgress() {
+    const remainingTasksOverworld =
+        requiredTasksOverworld - tasksCompletedOverworld;
 
     canTeleportVoid = tasksCompletedOverworld >= requiredTasksOverworld;
 
     console.log(`Tasks completed: ${tasksCompletedOverworld}/${requiredTasksOverworld}`);
-
     console.log(`Remaining tasks: ${remainingTasksOverworld}`);
-
     console.log(`Can teleport to the Void: ${canTeleportVoid}`);
-
 }
 
+// Tracks Void progression
 
 function voidProgress() {
-
-canTeleportOverworld = tasksCompletedVoid >= requiredTasksVoid;
+    canTeleportOverworld = tasksCompletedVoid >= requiredTasksVoid;
 
     console.log(`The player can teleport to overworld ${canTeleportOverworld}`);
+}
 
-} 
+// Completes an Overworld task
 
 function completeTaskOverworld() {
-
     if (tasksCompletedOverworld < requiredTasksOverworld) {
-
         tasksCompletedOverworld++;
 
         console.log(`Player has completed ${tasksCompletedOverworld} tasks`);
 
         overworldProgress();
-
     } else {
-
-        console.log(`No more tasks to complete`);
-
+        console.log("No more tasks to complete");
     }
-
 }
 
+// Completes a Void task
+
 function completeTaskVoid() {
-
-    if (tasksCompletedVoid > requiredTasksVoid) {
-
+    if (tasksCompletedVoid < requiredTasksVoid) {
         tasksCompletedVoid++;
 
         console.log(`Player has completed ${tasksCompletedVoid} tasks`);
 
-        overworldProgress();
+        voidProgress();
 
+        if (canTeleportOverworld) {
+            unlockAbility();
+        }
     } else {
-
-        console.log(`No more tasks to complete`);
-
+        console.log("No more tasks to complete");
     }
-
 }
+
+// Handles teleportation between dimensions
 
 function teleportPlayer() {
-
     if (playerCurrentWorld === "Overworld" && canTeleportVoid) {
-
         playerCurrentWorld = "Void";
-
-        checkPlayerworld();
-    } else (playerCurrentWorld === "Void" && canTeleportOverworld)
-
+    } else if (playerCurrentWorld === "Void" && canTeleportOverworld) {
+        playerCurrentWorld = "Overworld";
+    } else {
+        console.log("Teleportation unavailable");
+    }
 }
 
-// game logs what ability is unlocked depending on what void stage is completed.
+// Determines which ability is unlocked depending on the completed Void stage
 
 let currentVoidLevel = 1;
 
-    const abilityUnlock = [
-    { ability: "Jump", voidLevel: 1},
-    { ability: "Climb", voidLevel: 2},
-    { ability: "Slide", voidLevel: 3}
+const abilityUnlock = [
+    { ability: "Jump", voidLevel: 1 },
+    { ability: "Climb", voidLevel: 2 },
+    { ability: "Slide", voidLevel: 3 }
 ];
 
 const unlockedAbilities = [];
 
-
-function unlockAbility () {
-
-        const reward = abilityUnlock.find(item =>
-            item.voidLevel === currentVoidLevel
-        );
+function unlockAbility() {
+    const reward = abilityUnlock.find(
+        item => item.voidLevel === currentVoidLevel
+    );
 
     if (reward && !unlockedAbilities.includes(reward.ability)) {
+        unlockedAbilities.push(reward.ability);
 
-            unlockedAbilities.push(reward.ability);
-
-            console.log(`Jacques unlocked ${reward.ability}`);
-        }
+        console.log(`Jacques unlocked ${reward.ability}`);
+    }
 }
 
-// checks what dimension the player is in
+// Checks which dimension the player is currently in
 
 let playerCurrentWorld = "Overworld";
 
-function checkPlayerworld() {
-
-console.log(`Jacques is currently in the ${playerCurrentWorld}`
-
-)
-    
+function checkPlayerWorld() {
+    console.log(`Jacques is currently in the ${playerCurrentWorld}`);
 }
 
-// game checks if player has completed enough tasks and if player is allowed to teleport
+// Testing task progression and teleportation
 
-checkPlayerworld();
+checkPlayerWorld();
 
 overworldProgress();
 
 completeTaskOverworld();
 completeTaskOverworld();
 completeTaskOverworld();
-completeTaskOverworld();
 
 teleportPlayer();
-checkPlayerworld();
 
 completeTaskVoid();
 completeTaskVoid();
 completeTaskVoid();
 
 teleportPlayer();
-checkPlayerworld();
