@@ -57,21 +57,33 @@ function completeTaskOverworld() {
 
 function completeTaskVoid() {
 
-    if (tasksCompletedVoid >= requiredTasksVoid) {
-        console.log("No more tasks to complete");
-        return;
+    if (tasksCompletedVoid > requiredTasksVoid) {
 
-    }
+        tasksCompletedVoid++;
 
-    tasksCompletedVoid++;
+        console.log(`Player has completed ${tasksCompletedVoid} tasks`);
 
-    voidProgress();
+        overworldProgress();
 
-    if (canTeleportOverworld) {
-        unlockAbility();
+    } else {
+
+        console.log(`No more tasks to complete`);
+
     }
 
 }
+
+function teleportPlayer() {
+
+    if (playerCurrentWorld === "Overworld" && canTeleportVoid) {
+
+        playerCurrentWorld = "Void";
+
+        checkPlayerworld();
+    } else (playerCurrentWorld === "Void" && canTeleportOverworld)
+
+}
+
 // game logs what ability is unlocked depending on what void stage is completed.
 
 let currentVoidLevel = 1;
@@ -99,16 +111,21 @@ function unlockAbility () {
         }
 }
 
+// checks what dimension the player is in
+
 let playerCurrentWorld = "Overworld";
 
 function checkPlayerworld() {
 
-console.log(`Jacques is currently in the ${playerCurrentWorld}`)
-    
+console.log(`Jacques is currently in the ${playerCurrentWorld}`
 
+)
+    
 }
 
 // game checks if player has completed enough tasks and if player is allowed to teleport
+
+checkPlayerworld();
 
 overworldProgress();
 
@@ -117,6 +134,12 @@ completeTaskOverworld();
 completeTaskOverworld();
 completeTaskOverworld();
 
+teleportPlayer();
+checkPlayerworld();
+
 completeTaskVoid();
 completeTaskVoid();
 completeTaskVoid();
+
+teleportPlayer();
+checkPlayerworld();
