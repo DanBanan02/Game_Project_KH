@@ -6,66 +6,46 @@ const requiredTasksVoid = 3;
 
 let tasksCompletedOverworld = 0;
 
-let remainingTasksOverworld = 0;
-
 let tasksCompletedVoid = 0;
 
-let canTeleportVoid = 0;
+let canTeleportVoid = false;
 
-let canTeleportOverworld = 0;
+let canTeleportOverworld = false;
 
 function overworldProgress() {
 
-let remainingTasksOverworld = requiredTasksOverworld + tasksCompletedOverworld;
-
-if (tasksCompletedOverworld >= requiredTasksOverworld) {
-    console.log("The player has completed all 3 tasks");
-
-    canTeleportVoid = true;
-
-    console.log(`The player can teleport to the void ${canTeleportVoid}`);
-
-} else if (tasksCompletedOverworld < requiredTasksOverworld) {
-
-    canTeleportVoid = false;
+const remainingTasksOverworld =
     
-    console.log(`The player needs to complete ${remainingTasksOverworld} overworld tasks`);
-    console.log(`The player has completed ${tasksCompletedOverworld} out of ${requiredTasksOverworld} overworld tasks`);
-    console.log(`The player can teleport to the void ${canTeleportVoid}`);
+    requiredTasksOverworld - tasksCompletedOverworld;
 
-    }
+    canTeleportVoid = tasksCompletedOverworld >= requiredTasksOverworld;
+
+    console.log(`Tasks completed: ${tasksCompletedOverworld}/${requiredTasksOverworld}`);
+
+    console.log(`Remaining tasks: ${remainingTasksOverworld}`);
+
+    console.log(`Can teleport to the Void: ${canTeleportVoid}`);
 
 }
+
 
 function voidProgress() {
 
-let remainingTasksVoid = requiredTasksVoid + tasksCompletedVoid;
+canTeleportOverworld = tasksCompletedVoid >= requiredTasksVoid;
 
-if (tasksCompletedVoid >= requiredTasksVoid) {
-    console.log("The player has completed all 3 tasks")
+    console.log(`The player can teleport to overworld ${canTeleportOverworld}`);
 
-    canTeleportOverworld = true;
-
-        console.log(`The player can teleport to overworld ${canTeleportOverworld}`);
-
-} else if (tasksCompletedVoid < requiredTasksVoid) {
-    
-    canTeleportOverworld = false;
-    
-    console.log(`The player needs to complete ${remainingTasksVoid} void tasks` );
-    console.log(`The player has completed ${tasksCompletedVoid} out of ${requiredTasksVoid} void tasks`);
-    console.log(`The player can teleport ${canTeleportVoid}`);
-    
-    }
-
-}
+} 
 
 function completeTaskOverworld() {
 
-    if (tasksCompletedOverworld > requiredTasksOverworld) {
+    if (tasksCompletedOverworld < requiredTasksOverworld) {
 
-        tasksCompletedOverworld = tasksCompletedOverworld + 1;
+        tasksCompletedOverworld++;
+
         console.log(`Player has completed ${tasksCompletedOverworld} tasks`);
+
+        overworldProgress();
 
     } else {
 
@@ -77,22 +57,24 @@ function completeTaskOverworld() {
 
 function completeTaskVoid() {
 
-    if (tasksCompletedVoid > requiredTasksVoid) {
-
-        tasksCompletedVoid = tasksCompletedVoid + 1;
-        console.log(`Player has completed ${tasksCompletedVoid} tasks`);
-
-    } else {
-
-        console.log(`No more tasks to complete`);
+    if (tasksCompletedVoid >= requiredTasksVoid) {
+        console.log("No more tasks to complete");
+        return;
 
     }
 
-}
+    tasksCompletedVoid++;
 
+    voidProgress();
+
+    if (canTeleportOverworld) {
+        unlockAbility();
+    }
+
+}
 // game logs what ability is unlocked depending on what void stage is completed.
 
-function unlockAbility () {
+let currentVoidLevel = 1;
 
     const abilityUnlock = [
     { ability: "Jump", voidLevel: 1},
@@ -100,39 +82,41 @@ function unlockAbility () {
     { ability: "Slide", voidLevel: 3}
 ];
 
-abilityUnlock.filter(item => {
-    
-// this string of code determines how many more abilities the player can unlock based on level progress
+const unlockedAbilities = [];
 
-    if (item.voidLevel >= 3) {
-    console.log("Player can't unlock more abilities")
-    } else if (item.voidLevel < 3) {
-        console.log("Player can unlock abilities")
-    }
 
-    });
+function unlockAbility () {
 
-    if (tasksCompletedVoid >= requiredTasksVoid) {
+        const reward = abilityUnlock.find(item =>
+            item.voidLevel === currentVoidLevel
+        );
 
-    abilityUnlock = voidLevel + completeTaskVoid;
-    
+    if (reward && !unlockedAbilities.includes(reward.ability)) {
+
+            unlockedAbilities.push(reward.ability);
+
+            console.log(`Jacques unlocked ${reward.ability}`);
+        }
 }
 
-}
+let playerCurrentWorld = "Overworld";
 
 function checkPlayerworld() {
 
-let playerCurrentworld = true;
-
-        if (playerCurrentworld === true) {
-        console.log("Player is currently in the overworld");
-        } else { console.log("Player currently is in the Void");
-    }
+console.log(`Jacques is currently in the ${playerCurrentWorld}`)
+    
 
 }
+
 // game checks if player has completed enough tasks and if player is allowed to teleport
 
 overworldProgress();
 
-unlockAbility();
+completeTaskOverworld();
+completeTaskOverworld();
+completeTaskOverworld();
+completeTaskOverworld();
 
+completeTaskVoid();
+completeTaskVoid();
+completeTaskVoid();
